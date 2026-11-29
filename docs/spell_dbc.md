@@ -4,150 +4,157 @@
 
 **The \`spell\_dbc\` table**
 
-This table has the same columns as Spell.dbc. The core loads it after the DBC file: a row adds a spell that is not in Spell.dbc, for example a serverside spell, or replaces the spell with the same [ID](#id).
+This table has the same columns as Spell.dbc. The core loads it after the DBC file: a row adds a spell that is not in Spell.dbc, for example a serverside spell, or changes the spell with the same [ID](#id).
 
-The core reads every column in order, so a row must have a value for all of them, even the columns the core does not use. An empty text column keeps the text from the DBC file.
+Every column but [ID](#id) can be NULL. A NULL column keeps the value from the DBC file, so a row that changes a spell from Spell.dbc only needs its ID and the columns it changes. An empty text column also keeps the text from the DBC file. In a row for a new spell there is nothing to keep, so a NULL column reads as 0, or as empty text.
+
+Columns left out of an `INSERT` are NULL. For example, this row sets only the [Attributes](#attributes) of Heroic Strike (Rank 1), and every other column keeps its value from Spell.dbc:
+
+```sql
+DELETE FROM `spell_dbc` WHERE `ID` = 78;
+INSERT INTO `spell_dbc` (`ID`, `Attributes`) VALUES (78, 327696);
+```
 
 **Table Structure**
 
 | Field                                                     | Type         | Attributes | Key | Null | Default | Extra | Comment |
 | --------------------------------------------------------- | ------------ | ---------- | --- | ---- | ------- | ----- | ------- |
 | [ID](#id)                                                 | INT          |            | PRI | NO   | 0       |       |         |
-| [Category](#category)                                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [DispelType](#dispeltype)                                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [Mechanic](#mechanic)                                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [Attributes](#attributes)                                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [AttributesEx](#attributesex)                             | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [AttributesEx2](#attributesex2)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [AttributesEx3](#attributesex3)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [AttributesEx4](#attributesex4)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [AttributesEx5](#attributesex5)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [AttributesEx6](#attributesex6)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [AttributesEx7](#attributesex7)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ShapeshiftMask](#shapeshiftmask)                         | BIGINT       | UNSIGNED   |     | NO   | 0       |       |         |
-| [unk_320_2](#unk320)                                      | INT          |            |     | NO   | 0       |       |         |
-| [ShapeshiftExclude](#shapeshiftexclude)                   | BIGINT       | UNSIGNED   |     | NO   | 0       |       |         |
-| [unk_320_3](#unk320)                                      | INT          |            |     | NO   | 0       |       |         |
-| [Targets](#targets)                                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [TargetCreatureType](#targetcreaturetype)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [RequiresSpellFocus](#requiresspellfocus)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [FacingCasterFlags](#facingcasterflags)                   | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [CasterAuraState](#casteraurastate)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [TargetAuraState](#targetaurastate)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ExcludeCasterAuraState](#excludecasteraurastate)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ExcludeTargetAuraState](#excludetargetaurastate)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [CasterAuraSpell](#casterauraspell)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [TargetAuraSpell](#targetauraspell)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ExcludeCasterAuraSpell](#excludecasterauraspell)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ExcludeTargetAuraSpell](#excludetargetauraspell)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [CastingTimeIndex](#castingtimeindex)                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [RecoveryTime](#recoverytime)                             | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [CategoryRecoveryTime](#categoryrecoverytime)             | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [InterruptFlags](#interruptflags)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [AuraInterruptFlags](#aurainterruptflags)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ChannelInterruptFlags](#channelinterruptflags)           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ProcTypeMask](#proctypemask)                             | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ProcChance](#procchance)                                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ProcCharges](#proccharges)                               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [MaxLevel](#maxlevel)                                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [BaseLevel](#baselevel)                                   | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellLevel](#spelllevel)                                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [DurationIndex](#durationindex)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [PowerType](#powertype)                                   | INT          |            |     | NO   | 0       |       |         |
-| [ManaCost](#manacost)                                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ManaCostPerLevel](#manacostperlevel)                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ManaPerSecond](#manapersecond)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ManaPerSecondPerLevel](#manapersecondperlevel)           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [RangeIndex](#rangeindex)                                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [Speed](#speed)                                           | FLOAT        |            |     | NO   | 0       |       |         |
-| [ModalNextSpell](#modalnextspell)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [CumulativeAura](#cumulativeaura)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [Totem_1](#totem)                                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [Totem_2](#totem)                                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [Reagent_1](#reagent)                                     | INT          |            |     | NO   | 0       |       |         |
-| [Reagent_2](#reagent)                                     | INT          |            |     | NO   | 0       |       |         |
-| [Reagent_3](#reagent)                                     | INT          |            |     | NO   | 0       |       |         |
-| [Reagent_4](#reagent)                                     | INT          |            |     | NO   | 0       |       |         |
-| [Reagent_5](#reagent)                                     | INT          |            |     | NO   | 0       |       |         |
-| [Reagent_6](#reagent)                                     | INT          |            |     | NO   | 0       |       |         |
-| [Reagent_7](#reagent)                                     | INT          |            |     | NO   | 0       |       |         |
-| [Reagent_8](#reagent)                                     | INT          |            |     | NO   | 0       |       |         |
-| [ReagentCount_1](#reagentcount)                           | INT          |            |     | NO   | 0       |       |         |
-| [ReagentCount_2](#reagentcount)                           | INT          |            |     | NO   | 0       |       |         |
-| [ReagentCount_3](#reagentcount)                           | INT          |            |     | NO   | 0       |       |         |
-| [ReagentCount_4](#reagentcount)                           | INT          |            |     | NO   | 0       |       |         |
-| [ReagentCount_5](#reagentcount)                           | INT          |            |     | NO   | 0       |       |         |
-| [ReagentCount_6](#reagentcount)                           | INT          |            |     | NO   | 0       |       |         |
-| [ReagentCount_7](#reagentcount)                           | INT          |            |     | NO   | 0       |       |         |
-| [ReagentCount_8](#reagentcount)                           | INT          |            |     | NO   | 0       |       |         |
-| [EquippedItemClass](#equippeditemclass)                   | INT          |            |     | NO   | 0       |       |         |
-| [EquippedItemSubclass](#equippeditemsubclass)             | INT          |            |     | NO   | 0       |       |         |
-| [EquippedItemInvTypes](#equippediteminvtypes)             | INT          |            |     | NO   | 0       |       |         |
-| [Effect_1](#effect)                                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [Effect_2](#effect)                                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [Effect_3](#effect)                                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectDieSides_1](#effectdiesides)                       | INT          |            |     | NO   | 0       |       |         |
-| [EffectDieSides_2](#effectdiesides)                       | INT          |            |     | NO   | 0       |       |         |
-| [EffectDieSides_3](#effectdiesides)                       | INT          |            |     | NO   | 0       |       |         |
-| [EffectRealPointsPerLevel_1](#effectrealpointsperlevel)   | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectRealPointsPerLevel_2](#effectrealpointsperlevel)   | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectRealPointsPerLevel_3](#effectrealpointsperlevel)   | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectBasePoints_1](#effectbasepoints)                   | INT          |            |     | NO   | 0       |       |         |
-| [EffectBasePoints_2](#effectbasepoints)                   | INT          |            |     | NO   | 0       |       |         |
-| [EffectBasePoints_3](#effectbasepoints)                   | INT          |            |     | NO   | 0       |       |         |
-| [EffectMechanic_1](#effectmechanic)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectMechanic_2](#effectmechanic)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectMechanic_3](#effectmechanic)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ImplicitTargetA_1](#implicittargeta)                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ImplicitTargetA_2](#implicittargeta)                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ImplicitTargetA_3](#implicittargeta)                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ImplicitTargetB_1](#implicittargetb)                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ImplicitTargetB_2](#implicittargetb)                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ImplicitTargetB_3](#implicittargetb)                     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectRadiusIndex_1](#effectradiusindex)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectRadiusIndex_2](#effectradiusindex)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectRadiusIndex_3](#effectradiusindex)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectAura_1](#effectaura)                               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectAura_2](#effectaura)                               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectAura_3](#effectaura)                               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectAuraPeriod_1](#effectauraperiod)                   | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectAuraPeriod_2](#effectauraperiod)                   | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectAuraPeriod_3](#effectauraperiod)                   | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectMultipleValue_1](#effectmultiplevalue)             | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectMultipleValue_2](#effectmultiplevalue)             | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectMultipleValue_3](#effectmultiplevalue)             | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectChainTargets_1](#effectchaintargets)               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectChainTargets_2](#effectchaintargets)               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectChainTargets_3](#effectchaintargets)               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectItemType_1](#effectitemtype)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectItemType_2](#effectitemtype)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectItemType_3](#effectitemtype)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectMiscValue_1](#effectmiscvalue)                     | INT          |            |     | NO   | 0       |       |         |
-| [EffectMiscValue_2](#effectmiscvalue)                     | INT          |            |     | NO   | 0       |       |         |
-| [EffectMiscValue_3](#effectmiscvalue)                     | INT          |            |     | NO   | 0       |       |         |
-| [EffectMiscValueB_1](#effectmiscvalueb)                   | INT          |            |     | NO   | 0       |       |         |
-| [EffectMiscValueB_2](#effectmiscvalueb)                   | INT          |            |     | NO   | 0       |       |         |
-| [EffectMiscValueB_3](#effectmiscvalueb)                   | INT          |            |     | NO   | 0       |       |         |
-| [EffectTriggerSpell_1](#effecttriggerspell)               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectTriggerSpell_2](#effecttriggerspell)               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectTriggerSpell_3](#effecttriggerspell)               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectPointsPerCombo_1](#effectpointspercombo)           | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectPointsPerCombo_2](#effectpointspercombo)           | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectPointsPerCombo_3](#effectpointspercombo)           | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskA_1](#effectspellclassmaska)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskA_2](#effectspellclassmaska)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskA_3](#effectspellclassmaska)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskB_1](#effectspellclassmaskb)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskB_2](#effectspellclassmaskb)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskB_3](#effectspellclassmaskb)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskC_1](#effectspellclassmaskc)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskC_2](#effectspellclassmaskc)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectSpellClassMaskC_3](#effectspellclassmaskc)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellVisualID_1](#spellvisualid)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellVisualID_2](#spellvisualid)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellIconID](#spelliconid)                               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ActiveIconID](#activeiconid)                             | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellPriority](#spellpriority)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
+| [Category](#category)                                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [DispelType](#dispeltype)                                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [Mechanic](#mechanic)                                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [Attributes](#attributes)                                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [AttributesEx](#attributesex)                             | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [AttributesEx2](#attributesex2)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [AttributesEx3](#attributesex3)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [AttributesEx4](#attributesex4)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [AttributesEx5](#attributesex5)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [AttributesEx6](#attributesex6)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [AttributesEx7](#attributesex7)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ShapeshiftMask](#shapeshiftmask)                         | BIGINT       | UNSIGNED   |     | YES  | NULL    |       |         |
+| [unk_320_2](#unk320)                                      | INT          |            |     | YES  | NULL    |       |         |
+| [ShapeshiftExclude](#shapeshiftexclude)                   | BIGINT       | UNSIGNED   |     | YES  | NULL    |       |         |
+| [unk_320_3](#unk320)                                      | INT          |            |     | YES  | NULL    |       |         |
+| [Targets](#targets)                                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [TargetCreatureType](#targetcreaturetype)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [RequiresSpellFocus](#requiresspellfocus)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [FacingCasterFlags](#facingcasterflags)                   | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [CasterAuraState](#casteraurastate)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [TargetAuraState](#targetaurastate)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ExcludeCasterAuraState](#excludecasteraurastate)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ExcludeTargetAuraState](#excludetargetaurastate)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [CasterAuraSpell](#casterauraspell)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [TargetAuraSpell](#targetauraspell)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ExcludeCasterAuraSpell](#excludecasterauraspell)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ExcludeTargetAuraSpell](#excludetargetauraspell)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [CastingTimeIndex](#castingtimeindex)                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [RecoveryTime](#recoverytime)                             | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [CategoryRecoveryTime](#categoryrecoverytime)             | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [InterruptFlags](#interruptflags)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [AuraInterruptFlags](#aurainterruptflags)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ChannelInterruptFlags](#channelinterruptflags)           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ProcTypeMask](#proctypemask)                             | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ProcChance](#procchance)                                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ProcCharges](#proccharges)                               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [MaxLevel](#maxlevel)                                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [BaseLevel](#baselevel)                                   | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellLevel](#spelllevel)                                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [DurationIndex](#durationindex)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [PowerType](#powertype)                                   | INT          |            |     | YES  | NULL    |       |         |
+| [ManaCost](#manacost)                                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ManaCostPerLevel](#manacostperlevel)                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ManaPerSecond](#manapersecond)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ManaPerSecondPerLevel](#manapersecondperlevel)           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [RangeIndex](#rangeindex)                                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [Speed](#speed)                                           | FLOAT        |            |     | YES  | NULL    |       |         |
+| [ModalNextSpell](#modalnextspell)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [CumulativeAura](#cumulativeaura)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [Totem_1](#totem)                                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [Totem_2](#totem)                                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [Reagent_1](#reagent)                                     | INT          |            |     | YES  | NULL    |       |         |
+| [Reagent_2](#reagent)                                     | INT          |            |     | YES  | NULL    |       |         |
+| [Reagent_3](#reagent)                                     | INT          |            |     | YES  | NULL    |       |         |
+| [Reagent_4](#reagent)                                     | INT          |            |     | YES  | NULL    |       |         |
+| [Reagent_5](#reagent)                                     | INT          |            |     | YES  | NULL    |       |         |
+| [Reagent_6](#reagent)                                     | INT          |            |     | YES  | NULL    |       |         |
+| [Reagent_7](#reagent)                                     | INT          |            |     | YES  | NULL    |       |         |
+| [Reagent_8](#reagent)                                     | INT          |            |     | YES  | NULL    |       |         |
+| [ReagentCount_1](#reagentcount)                           | INT          |            |     | YES  | NULL    |       |         |
+| [ReagentCount_2](#reagentcount)                           | INT          |            |     | YES  | NULL    |       |         |
+| [ReagentCount_3](#reagentcount)                           | INT          |            |     | YES  | NULL    |       |         |
+| [ReagentCount_4](#reagentcount)                           | INT          |            |     | YES  | NULL    |       |         |
+| [ReagentCount_5](#reagentcount)                           | INT          |            |     | YES  | NULL    |       |         |
+| [ReagentCount_6](#reagentcount)                           | INT          |            |     | YES  | NULL    |       |         |
+| [ReagentCount_7](#reagentcount)                           | INT          |            |     | YES  | NULL    |       |         |
+| [ReagentCount_8](#reagentcount)                           | INT          |            |     | YES  | NULL    |       |         |
+| [EquippedItemClass](#equippeditemclass)                   | INT          |            |     | YES  | NULL    |       |         |
+| [EquippedItemSubclass](#equippeditemsubclass)             | INT          |            |     | YES  | NULL    |       |         |
+| [EquippedItemInvTypes](#equippediteminvtypes)             | INT          |            |     | YES  | NULL    |       |         |
+| [Effect_1](#effect)                                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [Effect_2](#effect)                                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [Effect_3](#effect)                                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectDieSides_1](#effectdiesides)                       | INT          |            |     | YES  | NULL    |       |         |
+| [EffectDieSides_2](#effectdiesides)                       | INT          |            |     | YES  | NULL    |       |         |
+| [EffectDieSides_3](#effectdiesides)                       | INT          |            |     | YES  | NULL    |       |         |
+| [EffectRealPointsPerLevel_1](#effectrealpointsperlevel)   | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectRealPointsPerLevel_2](#effectrealpointsperlevel)   | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectRealPointsPerLevel_3](#effectrealpointsperlevel)   | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectBasePoints_1](#effectbasepoints)                   | INT          |            |     | YES  | NULL    |       |         |
+| [EffectBasePoints_2](#effectbasepoints)                   | INT          |            |     | YES  | NULL    |       |         |
+| [EffectBasePoints_3](#effectbasepoints)                   | INT          |            |     | YES  | NULL    |       |         |
+| [EffectMechanic_1](#effectmechanic)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectMechanic_2](#effectmechanic)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectMechanic_3](#effectmechanic)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ImplicitTargetA_1](#implicittargeta)                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ImplicitTargetA_2](#implicittargeta)                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ImplicitTargetA_3](#implicittargeta)                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ImplicitTargetB_1](#implicittargetb)                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ImplicitTargetB_2](#implicittargetb)                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ImplicitTargetB_3](#implicittargetb)                     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectRadiusIndex_1](#effectradiusindex)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectRadiusIndex_2](#effectradiusindex)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectRadiusIndex_3](#effectradiusindex)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectAura_1](#effectaura)                               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectAura_2](#effectaura)                               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectAura_3](#effectaura)                               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectAuraPeriod_1](#effectauraperiod)                   | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectAuraPeriod_2](#effectauraperiod)                   | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectAuraPeriod_3](#effectauraperiod)                   | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectMultipleValue_1](#effectmultiplevalue)             | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectMultipleValue_2](#effectmultiplevalue)             | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectMultipleValue_3](#effectmultiplevalue)             | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectChainTargets_1](#effectchaintargets)               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectChainTargets_2](#effectchaintargets)               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectChainTargets_3](#effectchaintargets)               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectItemType_1](#effectitemtype)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectItemType_2](#effectitemtype)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectItemType_3](#effectitemtype)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectMiscValue_1](#effectmiscvalue)                     | INT          |            |     | YES  | NULL    |       |         |
+| [EffectMiscValue_2](#effectmiscvalue)                     | INT          |            |     | YES  | NULL    |       |         |
+| [EffectMiscValue_3](#effectmiscvalue)                     | INT          |            |     | YES  | NULL    |       |         |
+| [EffectMiscValueB_1](#effectmiscvalueb)                   | INT          |            |     | YES  | NULL    |       |         |
+| [EffectMiscValueB_2](#effectmiscvalueb)                   | INT          |            |     | YES  | NULL    |       |         |
+| [EffectMiscValueB_3](#effectmiscvalueb)                   | INT          |            |     | YES  | NULL    |       |         |
+| [EffectTriggerSpell_1](#effecttriggerspell)               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectTriggerSpell_2](#effecttriggerspell)               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectTriggerSpell_3](#effecttriggerspell)               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectPointsPerCombo_1](#effectpointspercombo)           | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectPointsPerCombo_2](#effectpointspercombo)           | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectPointsPerCombo_3](#effectpointspercombo)           | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskA_1](#effectspellclassmaska)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskA_2](#effectspellclassmaska)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskA_3](#effectspellclassmaska)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskB_1](#effectspellclassmaskb)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskB_2](#effectspellclassmaskb)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskB_3](#effectspellclassmaskb)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskC_1](#effectspellclassmaskc)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskC_2](#effectspellclassmaskc)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectSpellClassMaskC_3](#effectspellclassmaskc)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellVisualID_1](#spellvisualid)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellVisualID_2](#spellvisualid)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellIconID](#spelliconid)                               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ActiveIconID](#activeiconid)                             | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellPriority](#spellpriority)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
 | [Name_Lang_enUS](#namelang)                               | VARCHAR(100) |            |     | YES  | NULL    |       |         |
 | [Name_Lang_enGB](#namelang)                               | VARCHAR(100) |            |     | YES  | NULL    |       |         |
 | [Name_Lang_koKR](#namelang)                               | VARCHAR(100) |            |     | YES  | NULL    |       |         |
@@ -164,7 +171,7 @@ The core reads every column in order, so a row must have a value for all of them
 | [Name_Lang_ptBR](#namelang)                               | VARCHAR(100) |            |     | YES  | NULL    |       |         |
 | [Name_Lang_itIT](#namelang)                               | VARCHAR(100) |            |     | YES  | NULL    |       |         |
 | [Name_Lang_Unk](#namelang)                                | VARCHAR(100) |            |     | YES  | NULL    |       |         |
-| [Name_Lang_Mask](#namelang)                               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
+| [Name_Lang_Mask](#namelang)                               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
 | [NameSubtext_Lang_enUS](#namesubtextlang)                 | VARCHAR(100) |            |     | YES  | NULL    |       |         |
 | [NameSubtext_Lang_enGB](#namesubtextlang)                 | VARCHAR(100) |            |     | YES  | NULL    |       |         |
 | [NameSubtext_Lang_koKR](#namesubtextlang)                 | VARCHAR(100) |            |     | YES  | NULL    |       |         |
@@ -181,7 +188,7 @@ The core reads every column in order, so a row must have a value for all of them
 | [NameSubtext_Lang_ptBR](#namesubtextlang)                 | VARCHAR(100) |            |     | YES  | NULL    |       |         |
 | [NameSubtext_Lang_itIT](#namesubtextlang)                 | VARCHAR(100) |            |     | YES  | NULL    |       |         |
 | [NameSubtext_Lang_Unk](#namesubtextlang)                  | VARCHAR(100) |            |     | YES  | NULL    |       |         |
-| [NameSubtext_Lang_Mask](#namesubtextlang)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
+| [NameSubtext_Lang_Mask](#namesubtextlang)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
 | [Description_Lang_enUS](#descriptionlang)                 | TEXT         |            |     | YES  | NULL    |       |         |
 | [Description_Lang_enGB](#descriptionlang)                 | TEXT         |            |     | YES  | NULL    |       |         |
 | [Description_Lang_koKR](#descriptionlang)                 | TEXT         |            |     | YES  | NULL    |       |         |
@@ -198,7 +205,7 @@ The core reads every column in order, so a row must have a value for all of them
 | [Description_Lang_ptBR](#descriptionlang)                 | TEXT         |            |     | YES  | NULL    |       |         |
 | [Description_Lang_itIT](#descriptionlang)                 | TEXT         |            |     | YES  | NULL    |       |         |
 | [Description_Lang_Unk](#descriptionlang)                  | TEXT         |            |     | YES  | NULL    |       |         |
-| [Description_Lang_Mask](#descriptionlang)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
+| [Description_Lang_Mask](#descriptionlang)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
 | [AuraDescription_Lang_enUS](#auradescriptionlang)         | VARCHAR(550) |            |     | YES  | NULL    |       |         |
 | [AuraDescription_Lang_enGB](#auradescriptionlang)         | VARCHAR(550) |            |     | YES  | NULL    |       |         |
 | [AuraDescription_Lang_koKR](#auradescriptionlang)         | VARCHAR(550) |            |     | YES  | NULL    |       |         |
@@ -215,37 +222,37 @@ The core reads every column in order, so a row must have a value for all of them
 | [AuraDescription_Lang_ptBR](#auradescriptionlang)         | VARCHAR(550) |            |     | YES  | NULL    |       |         |
 | [AuraDescription_Lang_itIT](#auradescriptionlang)         | VARCHAR(550) |            |     | YES  | NULL    |       |         |
 | [AuraDescription_Lang_Unk](#auradescriptionlang)          | VARCHAR(100) |            |     | YES  | NULL    |       |         |
-| [AuraDescription_Lang_Mask](#auradescriptionlang)         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [ManaCostPct](#manacostpct)                               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [StartRecoveryCategory](#startrecoverycategory)           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [StartRecoveryTime](#startrecoverytime)                   | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [MaxTargetLevel](#maxtargetlevel)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellClassSet](#spellclassset)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellClassMask_1](#spellclassmask)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellClassMask_2](#spellclassmask)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellClassMask_3](#spellclassmask)                       | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [MaxTargets](#maxtargets)                                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [DefenseType](#defensetype)                               | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [PreventionType](#preventiontype)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [StanceBarOrder](#stancebarorder)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [EffectChainAmplitude_1](#effectchainamplitude)           | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectChainAmplitude_2](#effectchainamplitude)           | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectChainAmplitude_3](#effectchainamplitude)           | FLOAT        |            |     | NO   | 0       |       |         |
-| [MinFactionID](#minfactionid)                             | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [MinReputation](#minreputation)                           | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [RequiredAuraVision](#requiredauravision)                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [RequiredTotemCategoryID_1](#requiredtotemcategoryid)     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [RequiredTotemCategoryID_2](#requiredtotemcategoryid)     | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [RequiredAreasID](#requiredareasid)                       | INT          |            |     | NO   | 0       |       |         |
-| [SchoolMask](#schoolmask)                                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [RuneCostID](#runecostid)                                 | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellMissileID](#spellmissileid)                         | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [PowerDisplayID](#powerdisplayid)                         | INT          |            |     | NO   | 0       |       |         |
-| [EffectBonusMultiplier_1](#effectbonusmultiplier)         | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectBonusMultiplier_2](#effectbonusmultiplier)         | FLOAT        |            |     | NO   | 0       |       |         |
-| [EffectBonusMultiplier_3](#effectbonusmultiplier)         | FLOAT        |            |     | NO   | 0       |       |         |
-| [SpellDescriptionVariableID](#spelldescriptionvariableid) | INT          | UNSIGNED   |     | NO   | 0       |       |         |
-| [SpellDifficultyID](#spelldifficultyid)                   | INT          | UNSIGNED   |     | NO   | 0       |       |         |
+| [AuraDescription_Lang_Mask](#auradescriptionlang)         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [ManaCostPct](#manacostpct)                               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [StartRecoveryCategory](#startrecoverycategory)           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [StartRecoveryTime](#startrecoverytime)                   | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [MaxTargetLevel](#maxtargetlevel)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellClassSet](#spellclassset)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellClassMask_1](#spellclassmask)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellClassMask_2](#spellclassmask)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellClassMask_3](#spellclassmask)                       | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [MaxTargets](#maxtargets)                                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [DefenseType](#defensetype)                               | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [PreventionType](#preventiontype)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [StanceBarOrder](#stancebarorder)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [EffectChainAmplitude_1](#effectchainamplitude)           | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectChainAmplitude_2](#effectchainamplitude)           | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectChainAmplitude_3](#effectchainamplitude)           | FLOAT        |            |     | YES  | NULL    |       |         |
+| [MinFactionID](#minfactionid)                             | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [MinReputation](#minreputation)                           | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [RequiredAuraVision](#requiredauravision)                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [RequiredTotemCategoryID_1](#requiredtotemcategoryid)     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [RequiredTotemCategoryID_2](#requiredtotemcategoryid)     | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [RequiredAreasID](#requiredareasid)                       | INT          |            |     | YES  | NULL    |       |         |
+| [SchoolMask](#schoolmask)                                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [RuneCostID](#runecostid)                                 | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellMissileID](#spellmissileid)                         | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [PowerDisplayID](#powerdisplayid)                         | INT          |            |     | YES  | NULL    |       |         |
+| [EffectBonusMultiplier_1](#effectbonusmultiplier)         | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectBonusMultiplier_2](#effectbonusmultiplier)         | FLOAT        |            |     | YES  | NULL    |       |         |
+| [EffectBonusMultiplier_3](#effectbonusmultiplier)         | FLOAT        |            |     | YES  | NULL    |       |         |
+| [SpellDescriptionVariableID](#spelldescriptionvariableid) | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
+| [SpellDifficultyID](#spelldifficultyid)                   | INT          | UNSIGNED   |     | YES  | NULL    |       |         |
 
 **Description of the fields**
 
@@ -253,7 +260,7 @@ Columns that end in `_1`, `_2` or `_3` hold one value per spell effect, and are 
 
 ### ID
 
-The ID of the spell. A row with the same ID as a spell in Spell.dbc replaces that spell.
+The ID of the spell. A row with the same ID as a spell in Spell.dbc overrides the columns of that spell that are not NULL. Rows with a negative ID are skipped and logged as an error.
 
 ### Category
 
