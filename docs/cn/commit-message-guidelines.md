@@ -3,7 +3,7 @@
 # 📌 标题
 **类型（作用域/子作用域）：** _提交的超简短说明_
 
-| ✅ 示例（最多 50 个字符） |
+| ✅ 示例（最多 72 个字符） |
 |--------------------------------|
 | fix(DB/SAI): Missing spell to NPC Hogger |
 | fix(Scripts/Raid): Phase 2 of Ragnaros |

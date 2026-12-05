@@ -3,7 +3,7 @@
 # 📌 Title
 **Type(Scope/Subscope):** _Commit ultra short explanation_
 
-| ✅ Examples (max 50 characters) |
+| ✅ Examples (max 72 characters) |
 |--------------------------------|
 | fix(DB/SAI): Missing spell to NPC Hogger |
 | fix(Scripts/Raid): Phase 2 of Ragnaros |

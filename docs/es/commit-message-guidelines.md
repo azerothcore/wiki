@@ -3,7 +3,7 @@
 # 📌 Título
 **Type(Scope/Subscope):** _Explicación ultra corta del commit_
 
-| ✅ Ejemplos (máx. 50 caracteres) |
+| ✅ Ejemplos (máx. 72 caracteres) |
 |--------------------------------|
 | fix(DB/SAI): Missing spell to NPC Hogger |
 | fix(Scripts/Raid): Phase 2 of Ragnaros |
