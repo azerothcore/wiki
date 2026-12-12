@@ -19,9 +19,11 @@ This guide is written to assume you are familiar with both setting up and runnin
 
 ## Starting off
 
-1. Ensure the proper version of the sniffer is obtained and running before you start your WoW client.
-2. Ensure your WoW cache folder is cleared before starting your WoW client.
+1. Ensure your WoW `Cache` folder is cleared before starting your WoW client.
+2. Ensure the proper version of the sniffer for your client is obtained and running before you start your WoW client. Keep the sniffer outside of the WoW folder.
 3. Start the game and log in.
+4. Play. The sniff is written to the `dump` folder next to the sniffer.
+5. When you are done, close WoW normally and wait a few seconds for the sniffer to close by itself.
 
 ## What is sniffed while logging and playing
 
@@ -36,6 +38,8 @@ Anything that causes a packet to be sent or received gets logged by the sniffer.
 ## Obtaining specifics being logged
 
 **Visual range** means the object only has to be visible to your character. **Interacted with** means you have to click it, talk to it or use it.
+
+{% include note.html content="This list comes from the TrinityCore wiki and was written with the retail client in mind. For AzerothCore the most useful sniffs are those of WotLK Classic (3.4.x), then other versions where the content is unchanged. Some entries below, such as the pet journal, transmogs and the Brawlpub, do not exist in a WotLK client." %}
 
 ### NPCs
 
