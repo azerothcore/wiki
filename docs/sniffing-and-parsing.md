@@ -208,9 +208,16 @@ What the server answers when the sniffer talks to, trades with or quests at an N
 | [quest_offer_reward](quest_offer_reward) | `Emote1` to `Emote4`, `EmoteDelay1` to `EmoteDelay4`, `RewardText` |
 | [quest_request_items](quest_request_items) | `EmoteOnComplete`, `EmoteOnIncomplete`, `CompletionText` |
 | [quest_greeting](quest_greeting) | `GreetEmoteType`, `GreetEmoteDelay`, `Greeting` |
-| [creature_template_spell](creature_template_spell) | `Spell` |
-| [spell_target_position](spell_target_position) | `MapID`, `PositionX`, `PositionY`, `PositionZ` |
-| [playercreateinfo](playercreateinfo) | `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation` |
+
+### Other packets
+
+Sent in situations that have nothing to do with talking to an NPC. Each one needs its own situation to end up in the sniff.
+
+| Table | Sniffed columns | How to get it logged |
+| --- | --- | --- |
+| [playercreateinfo](playercreateinfo) | `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation` | Taken from the character list, and only for a character flagged as first login. Create a new character of that race and class and start sniffing before you log in with it for the first time. |
+| [creature_template_spell](creature_template_spell) | `Spell` | The action bar the server sends when you control the creature: a pet, a possessed or charmed creature, or a vehicle. |
+| [spell_target_position](spell_target_position) | `MapID`, `PositionX`, `PositionY`, `PositionZ` | The destination of a spell cast, so the spell has to be cast while you are in range to see it. |
 
 ### Derived by the parser
 
