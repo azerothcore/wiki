@@ -47,7 +47,7 @@ redirect_from: /documentation_index
 * [MySQL types (C++)](mysqltypescpp)
 * [RBAC](rbac)
 * [Remote Access](remote-access)
-* [Sniffing & Parsing](sniffing-and-parsing)
+* [Sniffing and Parsing](sniffing-and-parsing)
 * [Spell Effects Reference](spell-effects-reference)
 * [Spell Aura Reference](spell-aura-reference)
 * [Spell System](spell_system)

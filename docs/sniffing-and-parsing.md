@@ -2,7 +2,7 @@
 tableofcontents: 1
 ---
 
-# Sniffing & Parsing
+# Sniffing and Parsing
 
 This guide is to assist in obtaining thorough sniffs with ymir.
 
@@ -16,6 +16,12 @@ This guide is written to assume you are familiar with both setting up and runnin
 {% include important.html content="ymir (sniffer for Midnight 12.x, Classic 1.15.x, WotLK Classic 3.4.x, MoP Classic 5.5.x and Titan Classic 3.80.x) is no longer being developed. We highly suggest not using any other &quot;open-source&quot; sniffer: they are most likely a decompilation of ymir." %}
 
 {% include warning.html content="There is no guaranteed safe way to gather sniffs, and you may face an account ban or suspension. Do this only at your own risk of your account and lost invested progress." %}
+
+## Where to send sniffs
+
+To contribute to AzerothCore with sniffs, upload the pkt file to [https://forms.gle/Y1Ka3wy11egTmF5y8](https://forms.gle/Y1Ka3wy11egTmF5y8).
+
+{% include warning.html content="Do not sell or publicly post your pkt file as it contains highly sensitive information identifying the sniffing account used, from ip address, billing name, friends list, and various other personal information you do not want to have released on the internet." %}
 
 ## Starting off
 
@@ -238,12 +244,6 @@ These columns and tables are **server-side** and never part of a sniff:
 - [creature_template](creature_template): `AIName`, `ScriptName`, `flags_extra`, `exp`, `dmgschool`, `DamageModifier`, `ArmorModifier`, `ExperienceModifier`, `BaseVariance`, `RangeVariance`, `speed_swim`, `speed_flight`, `detection_range`, `lootid`, `pickpocketloot`, `skinloot`, `mingold`, `maxgold`, `RegenHealth`, `CreatureImmunitiesId`, `difficulty_entry_1` to `difficulty_entry_3`.
 - Whole tables such as [quest_template_addon](quest_template_addon), [creature_template_movement](creature_template_movement), `creature_movement_override`, the `*_loot_template` tables, [smart_scripts](smart_scripts), [conditions](conditions) and the `spell_*` script and proc tables.
 - [broadcast_text](broadcast_text) is client data (DBC/DB2) in later clients. Its content comes from those, not from a 3.3.5 sniff.
-
-## Where to send sniffs
-
-To contribute to AzerothCore with sniffs, upload the pkt file to [https://forms.gle/Y1Ka3wy11egTmF5y8](https://forms.gle/Y1Ka3wy11egTmF5y8).
-
-{% include warning.html content="Do not sell or publicly post your pkt file as it contains highly sensitive information identifying the sniffing account used, from ip address, billing name, friends list, and various other personal information you do not want to have released on the internet." %}
 
 <!-- ## How to get access to sniffed data
 
