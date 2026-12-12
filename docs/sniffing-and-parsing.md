@@ -169,7 +169,6 @@ Static data the client asks for once per entry and keeps in its cache: names, ty
 | [quest_poi_points](quest_poi_points) | `X`, `Y` |
 | [page_text](page_text) | `Text`, `NextPageID` |
 | [npc_text](npc_text) | `text0_0` to `text7_1`, `lang0` to `lang7`, `Probability0` to `Probability7`, `em0_0` to `em7_5` |
-| `*_locale` tables | The text columns: the same responses, sniffed on a client in that language. |
 
 ### Object updates
 
@@ -233,6 +232,12 @@ WowPacketParser writes these columns, but it builds them from other packets or f
 | [creature](creature) | `equipment_id` | An index the parser assigns. |
 | [creature_queststarter](creature_queststarter), [creature_questender](creature_questender), [gameobject_queststarter](gameobject_queststarter), [gameobject_questender](gameobject_questender) | All | Built from the quest giver packets. |
 | [vehicle_template_accessory](vehicle_template_accessory), [npc_spellclick_spells](npc_spellclick_spells), [waypoint_data](waypoint_data) | All | Built from movement, vehicle and spell packets. |
+
+### Not held back for a sniff
+
+A row whose `VerifiedBuild` is 0 is not backed by a sniff. Improving such a row needs a source, such as Wowhead, but it does not need a sniff. A row with a build number in `VerifiedBuild` holds sniffed data and falls under the rules above.
+
+The `*_locale` tables are not held back for sniffs at all. A sniff of a client in another language would carry the same texts, but those sniffs are not expected to arrive, so translations from Wowhead and translations made by hand are accepted. A reasonable improvement by a native speaker is accepted as well, as long as the row has `VerifiedBuild` 0.
 
 ### Not sniffed
 
