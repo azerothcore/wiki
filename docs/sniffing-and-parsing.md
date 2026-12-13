@@ -2,173 +2,262 @@
 tableofcontents: 1
 ---
 
-# Sniffing & Parsing
+# Sniffing and Parsing
 
 This guide is to assist in obtaining thorough sniffs with ymir.
 
-This guide is written to assume you are familiar with both setting up and running the ymir sniffer at: [https://github.com/TrinityCore/ymir](https://github.com/TrinityCore/ymir)
+| Step | Tool | What it does |
+| --- | --- | --- |
+| Sniffing | [ymir](https://github.com/TrinityCore/ymir) | Records every packet sent between the retail client and the server into a `.pkt` file. |
+| Parsing | [WowPacketParser](https://github.com/TrinityCore/WowPacketParser) | Translates the `.pkt` file into readable text and SQL. |
 
-Parsing deals with the translations of sniffs with the tool, Instructions and software at: [https://github.com/TrinityCore/WowPacketParser](https://github.com/TrinityCore/WowPacketParser)
+This guide is written to assume you are familiar with both setting up and running the ymir sniffer. Instructions and software for parsing are in the WowPacketParser repository.
 
-**Disclaimer:** There is no guaranteed safe way to gather sniffs, and you may face an account ban or suspension. Do this only at your own risk of your account and lost invested progress.
+{% include important.html content="ymir (sniffer for Midnight 12.x, Classic 1.15.x, WotLK Classic 3.4.x, MoP Classic 5.5.x and Titan Classic 3.80.x) is no longer being developed. We highly suggest not using any other &quot;open-source&quot; sniffer: they are most likely a decompilation of ymir." %}
 
-## Starting off
-
-Ensure proper version of the sniffer is obtained and running before you start your wow client.
-
-Ensure your wow cache folder is cleared before starting your wow client.
-
-Start the game and login.
-
-## What is sniffed while logging and playing
-
-**At Login:**
-Everything from your ACCOUNT information, such as user name, Full name for billing, expansions authorization, bnet friends list, and bshop transactions is logged and registered.
-
-**At Character Creation\Character selection:**
-Character names\ class\race variations is logged during sniffing. Realm Information is as well.
-
-**At Game play following realm login:**
-Area information is logged that is within visible range. Stuff such as npcs, gameobjects, attack rotations, spells, holiday stuff, phases, various stats, gossips, cutscene triggers, spells, auras, phases, and placements.
-
-**Overall:**
-Anything that causes a packet send or received gets logged by the sniffer.
-
-## Obtaining Specifics being logged
-
-### NPCs
-
-**Display id:** Just be in visual range
-
-**Stats:** Visual range.
-
-**Broadcasting random speech:** Ensure you are in visible range.
-
-**Emotes:** Ensure you are in visible range.
-
-**Equipment \ gear load out:** Just be in visual range
-
-**NPC flag:** Visual Range and must be interacted with.
-
-**Gossips:** Must be interacted with, Each gossip option must be clicked on.
-
-**Professions list:** Must be interacted with and view, does not have to be bought.
-
-**Vendor List:** Must be interacted with and view, does not have to be bough.
-
-**Quest Start \ Quest End:** Must be in visible range with the ! Or ? Showing. Best interacted with to ensure proper quest name is showed.
-
-**Loot:** Kill the npc and loot. We get most accurate loot results depending on how many sniffs we get or something like that is more accurate, such as data mining like how wowhead does it, since a single person will never kill a mob a thousand times.
-
-**Spells ID and Effects and Visuals:** Visual range, and if possible, be receiving victim
-
-**Attack Rotation:** Visual Range.
-
-**Scripting:** Visual Range, and \ or interaction.
-
-**Waypoints:** Just be in visual range however you may be required to stalk the npc to ensure accurate points and scripted random scenes are logged.
-
-### Gameobjects:
-
-**Display id:** Just be in visual range
-
-**Gameobject Flag:** Visual Range and must be interacted with.
-
-**Gameobject Gossip:** Must be interacted with, Each gossip option must be clicked on.
-
-**Type:** Just be in visual range if none interactive, if interactive, you will need to click it.
-
-**Gossips:** Must be interacted with, Each gossip option must be clicked on.
-
-**Quest Start \ End:** Must be in visible range with the ! Or ? Showing. Best interacted with to ensure proper quest name is showed.
-
-**Loot:** Must be interacted, if profession related, must have profession to view loot. We get most accurate loot results depending on how many sniffs we get or something like that is more accurate, such as data mining like how wowhead does it, since a single person will never loot a game object a thousand times.
-
-**Scripting:** Visual Range, and \ or interaction.
-
-**Waypoints:** Just be in visual range however you may be required to stalk\ride the transport \ flight path to ensure accurate points and scripted random scenes are logged.
-
-### Pets:
-
-**Same as NPCs with a few exceptions:**
-
-**Abilities:** Must be captured and pet journal viewed.
-
-**Stats:** Must be viewed as they will vary by rarity and zones.
-
-### Mounts:
-
-**Same as NPCs with a few exceptions:**
-
-**Select stats:** Mount must be used to have their stats logged
-
-**Restrictions:** Mount must be used to view restrictions that are allowed or denied or both
-
-### Items:
-
-**Same as Gameobjects with a few exceptions:**
-
-**Quests Start \ In-progressed \ End:** Use the item, and \ or have in possession for quest progression.
-
-**Spell Item:** Item must be used
-
-**Charges:** Item only has to be viewed or in possession
-
-**Restrictions:** Item only has to be viewed or in possessions
-
-### Spells and Auras:
-
-**Player spells:** Must be both acquired and used
-
-**Stats and display and Effects:** Must be used and \ or Viewed with in Visible range.
-
-**Receiving effects:** Must be cast on self or target from the caster who is sniffing.
-
-**Damaging effects:** Must be cast on self or target from the caster who is sniffing.
-
-### Quests:
-
-**Flags:** Quest must be accepted. Accept and abandon and Accept to ensure phasing is captured if any.
-
-**Quest Rewards:** Quest must be accepted and completed at turn in to ensure special boosted is logged.
-
-**POI \ Bread Crumbs:** Quest Must be accepted and in progress. View the Map to ensure area pois are registered.
-
-### Phasing:
-
-**Quest Phase ids:** If special phasing, take and abandon quest and retake to ensure logging. If possible.
-
-**NPC Phase Ids:** If special phasing, take and abandon quest and retake to ensure logging. If possible.
-
-**Gameobject Phase Ids:** If special phasing, take and abandon quest and retake to ensure logging. If possible.
-
-### Transport\Map\Zone\Area:
-
-**Ids:** just be present in the map\zone\id for the id to be logged.
-
-**Spell id:** Must be present before, during, and \ or after spell effect of the area is present. Which every occurrence it may be. (Bizmo Brawl Pub is a good example as you need the brawler invite consumed to be present in the area. Horde Brawler Arena as they have a vip blimp.)
-
-### Calendar\UI:
-
-Anything dealing with these must be viewed and interacted with.
-
-### Transmogs:
-
-Anything dealing with these must be obtained and viewed from the journal or transmongifer.
-
-## Fields that are Sniffed
-
-{% include note.html content="Tables and Fields thats are sniffed out (Targeted DB SL Master): Not all tables and fields listed as of yet" %}
-
-<p><strong>achievement:</strong><br> <code>Description</code>, <code>Title</code>, <code>Reward</code>, <code>ID</code>, <code>InstanceID</code>, <code>Faction</code>, <code>Supercedes</code>, <code>Category</code>, <code>MinimumCriteria</code>, <code>Points</code>, <code>Flags</code>, <code>UiOrder</code>, <code>IconFileID</code>, <code>RewardItemID</code>, <code>CriteriaTree</code>, <code>SharesCriteria</code>, <code>CovenantID</code>, <code>VerifiedBuild</code><br> <strong>broadcast_text:</strong><br> <code>Text</code>, <code>Text1</code>, <code>ID</code>, <code>LanguageID</code>, <code>ConditionID</code>, <code>EmotesID</code>, <code>Flags</code>, <code>ChatBubbleDurationMs</code>, <code>SoundEntriesID1</code>, <code>SoundEntriesID2</code>, <code>EmoteID1</code>, <code>EmoteID2</code>, <code>EmoteID3</code>, <code>EmoteDelay1</code>, <code>EmoteDelay2</code>, <code>EmoteDelay3</code>, <code>VerifiedBuild</code><br> <strong>cfg_regions:</strong><br> <code>ID</code>, <code>Tag</code>, <code>RegionID</code>, <code>Raidorigin</code>, <code>RegionGroupMask</code>, <code>ChallengeOrigin</code>, <code>VerifiedBuild</code><br> <strong>creature:</strong><br> <code>guid</code>, <code>id</code>, <code>map</code>, <code>zoneId</code>, <code>areaId</code>, <code>spawnDifficulties</code>, <code>PhaseId</code>, <code>PhaseGroup</code>, <code>modelid</code>, <code>equipment_id</code>, <code>position_x</code>, <code>position_y</code>, <code>position_z</code>, <code>orientation</code>, <code>spawntimesecs</code>, <code>spawndist</code>, <code>currentwaypoint</code>, <code>curhealth</code>, <code>curmana</code>, <code>MovementType</code>, <code>npcflag</code>, <code>unit_flags</code>, <code>dynamicflags</code>, <code>VerifiedBuild</code><br> <strong>creature_addon:</strong><br> <code>guid</code>, <code>path_id</code>, <code>mount</code>, <code>bytes1</code>, <code>bytes2</code>, <code>emote</code>, <code>aiAnimKit</code>, <code>movementAnimKit</code>, <code>meleeAnimKit</code>, <code>auras</code><br> <strong>creature_equip_template:</strong><br> <code>CreatureID</code>, <code>ID</code>, <code>ItemID1</code>, <code>AppearanceModID1</code>, <code>ItemVisual1</code>, <code>ItemID2</code>, <code>AppearanceModID2</code>, <code>ItemVisual2</code>, <code>ItemID3</code>, <code>AppearanceModID3</code>, <code>ItemVisual3</code><br> <strong>creature_model_info:</strong><br> <code>DisplayID</code>, <code>BoundingRadius</code>, <code>CombatReach</code>, <code>DisplayID_Other_Gender</code>, <code>VerifiedBuild</code><br> <strong>creature_template: (one is data from creature query response (same data which is saved in wdb cache))</strong><br> <code>entry</code>, <code>gossip_menu_id</code>, <code>minlevel</code>, <code>maxlevel</code>, <code>faction</code>, <code>npcflag</code>, <code>speed_walk</code>, <code>speed_run</code>, <code>BaseAttackTime</code>, <code>RangeAttackTime</code>, <code>unit_flags</code>, <code>unit_flags2</code>, <code>unit_flags3</code>, <code>dynamicflags</code>, <code>VehicleId</code>, <code>HoverHeight</code><br> <strong>creature_template: (Yes i am aware there is a creature_template above mentioned already but two is shown during parsing, (dynamic data, seen in update fields for mobs of this entry) May the odds forever be in your favor)</strong><br> <code>entry</code>, <code>KillCredit1</code>, <code>KillCredit2</code>, <code>name</code>, <code>femaleName</code>, <code>subname</code>, <code>TitleAlt</code>, <code>IconName</code>, <code>HealthScalingExpansion</code>, <code>RequiredExpansion</code>, <code>VignetteID</code>, <code>unit_class</code>, <code>WidgetSetID</code>, <code>WidgetSetUnitConditionID</code>, <code>rank</code>, <code>family</code>, <code>type</code>, <code>type_flags</code>, <code>type_flags2</code>, <code>HealthModifier</code>, <code>ManaModifier</code>, <code>RacialLeader</code>, <code>movementId</code>, <code>CreatureDifficultyID</code>, <code>VerifiedBuild</code><br> <strong>creature_template_addon:</strong><br> <code>entry</code>, <code>path_id</code>, <code>mount</code>, <code>bytes1</code>, <code>bytes2</code>, <code>emote</code>, <code>aiAnimKit</code>, <code>movementAnimKit</code>, <code>meleeAnimKit</code>, <code>auras</code><br> <strong>creature_template_model:</strong><br> <code>CreatureID</code>, <code>Idx</code>, <code>CreatureDisplayID</code>, <code>DisplayScale</code>, <code>Probability</code>, <code>VerifiedBuild</code><br> <strong>creature_template_scaling:</strong><br> <code>Entry</code>, <code>DifficultyID</code>, <code>LevelScalingDeltaMin</code>, <code>LevelScalingDeltaMax</code>, <code>ContentTuningID</code>, <code>VerifiedBuild</code><br> <strong>creature_text:</strong><br> <code>CreatureID</code>, <code>GroupID</code>, <code>ID</code>, <code>Text</code>, <code>Type</code>, <code>Language</code>, <code>Probability</code>, <code>Emote</code>, <code>Duration</code>, <code>Sound</code>, <code>BroadcastTextId</code>, <code>comment</code><br> <strong>creature_trainer:</strong><br> <code>CreatureId</code>, <code>TrainerId</code>, <code>MenuID</code>, <code>OptionIndex</code><br>
-**criteria_tree: **<br> <code>ID</code>, <code>Description</code>, <code>Parent</code>, <code>Amount</code>, <code>Operator</code>, <code>CriteriaID</code>, <code>OrderIndex</code>, <code>Flags</code>, <code>VerifiedBuild</code><br> <strong>currency_types:</strong><br> <code>ID</code>, <code>Name</code>, <code>Description</code>, <code>CategoryID</code>, <code>InventoryIconFileID</code>, <code>SpellWeight</code>, <code>SpellCategory</code>, <code>MaxQty</code>, <code>MaxEarnablePerWeek</code>, <code>Quality</code>, <code>FactionID</code>, <code>ItemGroupSoundsID</code>, <code>XpQuestDifficulty</code>, <code>AwardConditionID</code>, <code>MaxQtyWorldStateID</code>, <code>Flags1</code>, <code>Flags2</code>, <code>VerifiedBuild</code><br> <strong>curve:</strong><br> <code>ID</code>, <code>Type</code>, <code>Flags</code>, <code>VerifiedBuild</code><br> <strong>curve_point:</strong><br> <code>ID</code>, <code>PosX</code>, <code>PosY</code>, <code>PosPreSquishX</code>, <code>PosPreSquishY</code>, <code>CurveID</code>, <code>OrderIndex</code>, <code>VerifiedBuild</code><br> <strong>dungeon_encounter:</strong><br> <code>Name</code>, <code>ID</code>, <code>MapID</code>, <code>DifficultyID</code>, <code>OrderIndex</code>, <code>CompleteWorldStateID</code>, <code>Bit</code>, <code>CreatureDisplayID</code>, <code>Flags</code>, <code>SpellIconFileID</code>, <code>Faction</code>, <code>VerifiedBuild</code><br> <strong>gameobject:</strong><br> <code>guid</code>, <code>id</code>, <code>map</code>, <code>zoneId</code>, <code>areaId</code>, <code>spawnDifficulties</code>, <code>PhaseId</code>, <code>PhaseGroup</code>, <code>position_x</code>, <code>position_y</code>, <code>position_z</code>, <code>orientation</code>, <code>rotation0</code>, <code>rotation1</code>, <code>rotation2</code>, <code>rotation3</code>, <code>spawntimesecs</code>, <code>animprogress</code>, <code>state</code>, <code>VerifiedBuild</code><br> <strong>gameobject_addon:</strong><br> <code>guid</code>, <code>parent_rotation0</code>, <code>parent_rotation1</code>, <code>parent_rotation2</code>, <code>parent_rotation3</code>, <code>WorldEffectID</code>, <code>AIAnimKitID</code><br> <strong>gameobject_questitem:</strong><br> <code>GameObjectEntry</code>, <code>Idx</code>, <code>ItemId</code>, <code>VerifiedBuild</code><br> <strong>gameobject_template:</strong><br> <code>entry</code>, <code>type</code>, <code>displayId</code>, <code>name</code>, <code>IconName</code>, <code>castBarCaption</code>, <code>unk1</code>, <code>size</code>, <code>Data0</code>, <code>Data1</code>, <code>Data2</code>, <code>Data3</code>, <code>Data4</code>, <code>Data5</code>, <code>Data6</code>, <code>Data7</code>, <code>Data8</code>, <code>Data9</code>, <code>Data10</code>, <code>Data11</code>, <code>Data12</code>, <code>Data13</code>, <code>Data14</code>, <code>Data15</code>, <code>Data16</code>, <code>Data17</code>, <code>Data18</code>, <code>Data19</code>, <code>Data20</code>, <code>Data21</code>, <code>Data22</code>, <code>Data23</code>, <code>Data24</code>, <code>Data25</code>, <code>Data26</code>, <code>Data27</code>, <code>Data28</code>, <code>Data29</code>, <code>Data30</code>, <code>Data31</code>, <code>Data32</code>, <code>Data33</code>, <code>ContentTuningId</code>, <code>VerifiedBuild</code><br> <strong>gameobject_template_addon:</strong><br> <code>entry</code>, <code>faction</code>, <code>flags</code>, <code>WorldEffectID</code>, <code>AIAnimKitID</code><br> <strong>gossip_menu:</strong><br> <code>MenuId</code>, <code>TextId</code>, <code>VerifiedBuild</code><br> <strong>gossip_menu_option:</strong><br> <code>MenuId</code>, <code>OptionIndex</code>, <code>OptionIcon</code>, <code>OptionText</code>, <code>OptionBroadcastTextId</code>, <code>VerifiedBuild</code><br> <strong>gossip_menu_option_action:</strong><br> <code>MenuId</code>, <code>OptionIndex</code>, <code>ActionMenuId</code>, <code>ActionPoiId</code><br> <strong>hotfix_blob:</strong><br> <code>TableHash</code>, <code>RecordId</code>, <code>locale</code>, <code>Blob</code>, <code>VerifiedBuild</code><br> <strong>hotfix_data:</strong><br> <code>Id</code>, <code>TableHash</code>, <code>RecordId</code>, <code>Status</code>, <code>VerifiedBuild</code><br> <strong>hotfix_optional_data:</strong><br> <code>TableHash</code>, <code>RecordId</code>, <code>locale</code>, <code>Key</code>, <code>Data</code>, <code>VerifiedBuild</code><br> <strong>item:</strong><br> <code>ID</code>, <code>ClassID</code>, <code>SubclassID</code>, <code>Material</code>, <code>InventoryType</code>, <code>SheatheType</code>, <code>SoundOverrideSubclassID</code>, <code>IconFileDataID</code>, <code>ItemGroupSoundsID</code>, <code>ModifiedCraftingReagentItemID</code>, <code>VerifiedBuild</code><br> <strong>item_spec_override:</strong><br> <code>ID</code>, <code>SpecID</code>, <code>ItemID</code>, <code>VerifiedBuild</code><br> <strong>item_search_name:</strong><br> <code>ID</code>, <code>AllowableRace</code>, <code>Display</code>, <code>OverallQualityID</code>, <code>ExpansionID</code>, <code>MinFactionID</code>, <code>MinReputation</code>, <code>AllowableClass</code>, <code>RequiredLevel</code>, <code>RequiredSkill</code>, <code>RequiredSkillRank</code>, <code>RequiredAbility</code>, <code>ItemLevel</code>, <code>Flags1</code>, <code>Flags2</code>, <code>Flags3</code>, <code>Flags4</code>, <code>VerifiedBuild</code><br> <strong>item_sparse:</strong><br> <code>ID</code>, <code>AllowableRace</code>, <code>Description</code>, <code>Display3</code>, <code>Display2</code>, <code>Display1</code>, <code>Display</code>, <code>ExpansionID</code>, <code>DmgVariance</code>, <code>LimitCategory</code>, <code>DurationInInventory</code>, <code>QualityModifier</code>, <code>BagFamily</code>, <code>ItemRange</code>, <code>StatPercentageOfSocket1</code>, <code>StatPercentageOfSocket2</code>, <code>StatPercentageOfSocket3</code>, <code>StatPercentageOfSocket4</code>, <code>StatPercentageOfSocket5</code>, <code>StatPercentageOfSocket6</code>, <code>StatPercentageOfSocket7</code>, <code>StatPercentageOfSocket8</code>, <code>StatPercentageOfSocket9</code>, <code>StatPercentageOfSocket10</code>, <code>StatPercentEditor1</code>, <code>StatPercentEditor2</code>, <code>StatPercentEditor3</code>, <code>StatPercentEditor4</code>, <code>StatPercentEditor5</code>, <code>StatPercentEditor6</code>, <code>StatPercentEditor7</code>, <code>StatPercentEditor8</code>, <code>StatPercentEditor9</code>, <code>StatPercentEditor10</code>, <code>Stackable</code>, <code>MaxCount</code>, <code>RequiredAbility</code>, <code>SellPrice</code>, <code>BuyPrice</code>, <code>VendorStackCount</code>, <code>PriceVariance</code>, <code>PriceRandomValue</code>, <code>Flags1</code>, <code>Flags2</code>, <code>Flags3</code>, <code>Flags4</code>, <code>FactionRelated</code>, <code>ModifiedCraftingReagentItemID</code>, <code>ContentTuningID</code>, <code>PlayerLevelToItemLevelCurveID</code>, <code>ItemNameDescriptionID</code>, <code>RequiredTransmogHoliday</code>, <code>RequiredHoliday</code>, <code>GemProperties</code>, <code>SocketMatchEnchantmentId</code>, <code>TotemCategoryID</code>, <code>InstanceBound</code>, <code>ZoneBound1</code>, <code>ZoneBound2</code>, <code>ItemSet</code>, <code>LockID</code>, <code>StartQuestID</code>, <code>PageID</code>, <code>ItemDelay</code>, <code>MinFactionID</code>, <code>RequiredSkillRank</code>, <code>RequiredSkill</code>, <code>ItemLevel</code>, <code>AllowableClass</code>, <code>ArtifactID</code>, <code>SpellWeight</code>, <code>SpellWeightCategory</code>, <code>SocketType1</code>, <code>SocketType2</code>, <code>SocketType3</code>, <code>SheatheType</code>, <code>Material</code>, <code>PageMaterialID</code>, <code>LanguageID</code>, <code>Bonding</code>, <code>DamageDamageType</code>, <code>StatModifierBonusStat1</code>, <code>StatModifierBonusStat2</code>, <code>StatModifierBonusStat3</code>, <code>StatModifierBonusStat4</code>, <code>StatModifierBonusStat5</code>, <code>StatModifierBonusStat6</code>, <code>StatModifierBonusStat7</code>, <code>StatModifierBonusStat8</code>, <code>StatModifierBonusStat9</code>, <code>StatModifierBonusStat10</code>, <code>ContainerSlots</code>, <code>MinReputation</code>, <code>RequiredPVPMedal</code>, <code>RequiredPVPRank</code>, <code>RequiredLevel</code>, <code>InventoryType</code>, <code>OverallQualityID</code>, <code>VerifiedBuild</code><br> <strong>item_bonus_tree_node:</strong><br> <code>ID</code>, <code>ItemContext</code>, <code>ChildItemBonusTreeID</code>, <code>ChildItemBonusListID</code>, <code>ChildItemLevelSelectorID</code>, <code>ItemBonusListGroupID</code>, <code>ParentItemBonusTreeNodeID</code>, <code>ParentItemBonusTreeID</code>, <code>VerifiedBuild</code><br> <strong>item_level_selector:</strong><br> <code>ID</code>, <code>MinItemLevel</code>, <code>ItemLevelSelectorQualitySetID</code>, <code>AzeriteUnlockMappingSet</code>, <code>VerifiedBuild</code><br> <strong>item_modified_appearance:</strong><br> <code>ID</code>, <code>ItemID</code>, <code>ItemAppearanceModifierID</code>, <code>ItemAppearanceID</code>, <code>OrderIndex</code>, <code>TransmogSourceTypeEnum</code>, <code>VerifiedBuild</code><br> <strong>mount:</strong><br> <code>Name</code>, <code>SourceText</code>, <code>Description</code>, <code>ID</code>, <code>MountTypeID</code>, <code>Flags</code>, <code>SourceTypeEnum</code>, <code>SourceSpellID</code>, <code>PlayerConditionID</code>, <code>MountFlyRideHeight</code>, <code>UiModelSceneID</code>, <code>MountSpecialRiderAnimKitID</code>, <code>MountSpecialSpellVisualKitID</code>, <code>VerifiedBuild</code><br> <strong>npc_spellclick_spells:</strong><br> <code>npc_entry</code>, <code>spell_id</code>, <code>cast_flags</code>, <code>user_type</code><br> <strong>npc_text:</strong><br> <code>ID</code>, <code>Probability0</code>, <code>Probability1</code>, <code>Probability2</code>, <code>Probability3</code>, <code>Probability4</code>, <code>Probability5</code>, <code>Probability6</code>, <code>Probability7</code>, <code>BroadcastTextId0</code>, <code>BroadcastTextId1</code>, <code>BroadcastTextId2</code>, <code>BroadcastTextId3</code>, <code>BroadcastTextId4</code>, <code>BroadcastTextId5</code>, <code>BroadcastTextId6</code>, <code>BroadcastTextId7</code>, <code>VerifiedBuild</code><br> <strong>npc_vendor:</strong><br> <code>entry</code>, <code>slot</code>, <code>item</code>, <code>maxcount</code>, <code>ExtendedCost</code>, <code>type</code>, <code>PlayerConditionID</code>, <code>IgnoreFiltering</code>, <code>VerifiedBuild</code><br> <strong>object_names:</strong><br> <code>ObjectType</code>, <code>Id</code>, <code>Name</code><br> <strong>page_text:</strong><br> <code>ID</code>, <code>Text</code>, <code>NextPageID</code>, <code>PlayerConditionID</code>, <code>Flags</code>, <code>VerifiedBuild</code><br> <strong>player_condition:</strong><br> <code>ID</code>, <code>RaceMask</code>, <code>FailureDescription</code>, <code>ClassMask</code>, <code>SkillLogic</code>, <code>LanguageID</code>, <code>MinLanguage</code>, <code>MaxLanguage</code>, <code>MaxFactionID</code>, <code>MaxReputation</code>, <code>ReputationLogic</code>, <code>CurrentPvpFaction</code>, <code>PvpMedal</code>, <code>PrevQuestLogic</code>, <code>CurrQuestLogic</code>, <code>CurrentCompletedQuestLogic</code>, <code>SpellLogic</code>, <code>ItemLogic</code>, <code>ItemFlags</code>, <code>AuraSpellLogic</code>, <code>WorldStateExpressionID</code>, <code>WeatherID</code>, <code>PartyStatus</code>, <code>LifetimeMaxPVPRank</code>, <code>AchievementLogic</code>, <code>Gender</code>, <code>NativeGender</code>, <code>AreaLogic</code>, <code>LfgLogic</code>, <code>CurrencyLogic</code>, <code>QuestKillID</code>, <code>QuestKillLogic</code>, <code>MinExpansionLevel</code>, <code>MaxExpansionLevel</code>, <code>MinAvgItemLevel</code>, <code>MaxAvgItemLevel</code>, <code>MinAvgEquippedItemLevel</code>, <code>MaxAvgEquippedItemLevel</code>, <code>PhaseUseFlags</code>, <code>PhaseID</code>, <code>PhaseGroupID</code>, <code>Flags</code>, <code>ChrSpecializationIndex</code>, <code>ChrSpecializationRole</code>, <code>ModifierTreeID</code>, <code>PowerType</code>, <code>PowerTypeComp</code>, <code>PowerTypeValue</code>, <code>WeaponSubclassMask</code>, <code>MaxGuildLevel</code>, <code>MinGuildLevel</code>, <code>MaxExpansionTier</code>, <code>MinExpansionTier</code>, <code>MinPVPRank</code>, <code>MaxPVPRank</code>, <code>ContentTuningID</code>, <code>CovenantID</code>, <code>SkillID1</code>, <code>SkillID2</code>, <code>SkillID3</code>, <code>SkillID4</code>, <code>MinSkill1</code>, <code>MinSkill2</code>, <code>MinSkill3</code>, <code>MinSkill4</code>, <code>MaxSkill1</code>, <code>MaxSkill2</code>, <code>MaxSkill3</code>, <code>MaxSkill4</code>, <code>MinFactionID1</code>, <code>MinFactionID2</code>, <code>MinFactionID3</code>, <code>MinReputation1</code>, <code>MinReputation2</code>, <code>MinReputation3</code>, <code>PrevQuestID1</code>, <code>PrevQuestID2</code>, <code>PrevQuestID3</code>, <code>PrevQuestID4</code>, <code>CurrQuestID1</code>, <code>CurrQuestID2</code>, <code>CurrQuestID3</code>, <code>CurrQuestID4</code>, <code>CurrentCompletedQuestID1</code>, <code>CurrentCompletedQuestID2</code>, <code>CurrentCompletedQuestID3</code>, <code>CurrentCompletedQuestID4</code>, <code>SpellID1</code>, <code>SpellID2</code>, <code>SpellID3</code>, <code>SpellID4</code>, <code>ItemID1</code>, <code>ItemID2</code>, <code>ItemID3</code>, <code>ItemID4</code>, <code>ItemCount1</code>, <code>ItemCount2</code>, <code>ItemCount3</code>, <code>ItemCount4</code>, <code>Explored1</code>, <code>Explored2</code>, <code>Time1</code>, <code>Time2</code>, <code>AuraSpellID1</code>, <code>AuraSpellID2</code>, <code>AuraSpellID3</code>, <code>AuraSpellID4</code>, <code>AuraStacks1</code>, <code>AuraStacks2</code>, <code>AuraStacks3</code>, <code>AuraStacks4</code>, <code>Achievement1</code>, <code>Achievement2</code>, <code>Achievement3</code>, <code>Achievement4</code>, <code>AreaID1</code>, <code>AreaID2</code>, <code>AreaID3</code>, <code>AreaID4</code>, <code>LfgStatus1</code>, <code>LfgStatus2</code>, <code>LfgStatus3</code>, <code>LfgStatus4</code>, <code>LfgCompare1</code>, <code>LfgCompare2</code>, <code>LfgCompare3</code>, <code>LfgCompare4</code>, <code>LfgValue1</code>, <code>LfgValue2</code>, <code>LfgValue3</code>, <code>LfgValue4</code>, <code>CurrencyID1</code>, <code>CurrencyID2</code>, <code>CurrencyID3</code>, <code>CurrencyID4</code>, <code>CurrencyCount1</code>, <code>CurrencyCount2</code>, <code>CurrencyCount3</code>, <code>CurrencyCount4</code>, <code>QuestKillMonster1</code>, <code>QuestKillMonster2</code>, <code>QuestKillMonster3</code>, <code>QuestKillMonster4</code>, <code>QuestKillMonster5</code>, <code>QuestKillMonster6</code>, <code>MovementFlags1</code>, <code>MovementFlags2</code>, <code>VerifiedBuild</code><br> <strong>playerchoice:</strong><br> <code>ChoiceId</code>, <code>UiTextureKitId</code>, <code>SoundKitId</code>, <code>Question</code>, <code>HideWarboardHeader</code>, <code>KeepOpenAfterChoice</code>, <code>VerifiedBuild</code><br> <strong>playerchoice_response:</strong><br> <code>ChoiceId</code>, <code>ResponseId</code>, <code>ResponseIdentifier</code>, <code>Index</code>, <code>ChoiceArtFileId</code>, <code>Flags</code>, <code>WidgetSetId</code>, <code>UiTextureAtlasElementID</code>, <code>SoundKitId</code>, <code>GroupId</code>, <code>Header</code>, <code>Subheader</code>, <code>ButtonTooltip</code>, <code>Answer</code>, <code>Description</code>, <code>Confirmation</code>, <code>RewardQuestID</code>, <code>UiTextureKitID</code>, <code>VerifiedBuild</code><br> <strong>playercreateinfo:</strong><br> <code>race</code>, <code>class</code>, <code>map</code>, <code>zone</code>, <code>position_x</code>, <code>position_y</code>, <code>position_z</code>, <code>orientation</code><br> <strong>points_of_interest:</strong><br> <code>ID</code>, <code>PositionX</code>, <code>PositionY</code>, <code>PositionZ</code>, <code>Icon</code>, <code>Flags</code>, <code>Importance</code>, <code>Name</code>, <code>VerifiedBuild</code><br> <strong>quest_details:</strong><br> <code>ID</code>, <code>Emote1</code>, <code>Emote2</code>, <code>Emote3</code>, <code>Emote4</code>, <code>EmoteDelay1</code>, <code>EmoteDelay2</code>, <code>EmoteDelay3</code>, <code>EmoteDelay4</code>, <code>VerifiedBuild</code><br> <strong>quest_greeting:</strong><br> <code>ID</code>, <code>Type</code>, <code>GreetEmoteType</code>, <code>GreetEmoteDelay</code>, <code>Greeting</code>, <code>VerifiedBuild</code><br> <strong>quest_objectives:</strong><br> <code>ID</code>, <code>QuestID</code>, <code>Type</code>, <code>Order</code>, <code>StorageIndex</code>, <code>ObjectID</code>, <code>Amount</code>, <code>Flags</code>, <code>Flags2</code>, <code>ProgressBarWeight</code>, <code>Description</code>, <code>VerifiedBuild</code><br> <strong>quest_offer_reward:</strong><br> <code>ID</code>, <code>Emote1</code>, <code>Emote2</code>, <code>Emote3</code>, <code>Emote4</code>, <code>EmoteDelay1</code>, <code>EmoteDelay2</code>, <code>EmoteDelay3</code>, <code>EmoteDelay4</code>, <code>RewardText</code>, <code>VerifiedBuild</code><br> <strong>quest_poi:</strong><br> <code>QuestID</code>, <code>BlobIndex</code>, <code>Idx1</code>, <code>ObjectiveIndex</code>, <code>QuestObjectiveID</code>, <code>QuestObjectID</code>, <code>MapID</code>, <code>UiMapID</code>, <code>Priority</code>, <code>Flags</code>, <code>WorldEffectID</code>, <code>PlayerConditionID</code>, <code>NavigationPlayerConditionID</code>, <code>SpawnTrackingID</code>, <code>AlwaysAllowMergingBlobs</code>, <code>VerifiedBuild</code><br> <strong>quest_poi_points:</strong><br> <code>QuestID</code>, <code>Idx1</code>, <code>Idx2</code>, <code>X</code>, <code>Y</code>, <code>Z</code>, <code>VerifiedBuild</code><br> <strong>quest_request_items:</strong><br> <code>ID</code>, <code>EmoteOnComplete</code>, <code>EmoteOnIncomplete</code>, <code>EmoteOnCompleteDelay</code>, <code>EmoteOnIncompleteDelay</code>, <code>CompletionText</code>, <code>VerifiedBuild</code><br> <strong>quest_template:</strong><br> <code>ID</code>, <code>QuestType</code>, <code>QuestPackageID</code>, <code>ContentTuningID</code>, <code>QuestSortID</code>, <code>QuestInfoID</code>, <code>SuggestedGroupNum</code>, <code>RewardNextQuest</code>, <code>RewardXPDifficulty</code>, <code>RewardXPMultiplier</code>, <code>RewardMoney</code>, <code>RewardMoneyDifficulty</code>, <code>RewardMoneyMultiplier</code>, <code>RewardBonusMoney</code>, <code>RewardSpell</code>, <code>RewardHonor</code>, <code>RewardKillHonor</code>, <code>StartItem</code>, <code>RewardArtifactXPDifficulty</code>, <code>RewardArtifactXPMultiplier</code>, <code>RewardArtifactCategoryID</code>, <code>Flags</code>, <code>FlagsEx</code>, <code>FlagsEx2</code>, <code>RewardSkillLineID</code>, <code>RewardNumSkillUps</code>, <code>PortraitGiver</code>, <code>PortraitGiverMount</code>, <code>PortraitGiverModelSceneID</code>, <code>PortraitTurnIn</code>, <code>RewardItem1</code>, <code>RewardItem2</code>, <code>RewardItem3</code>, <code>RewardItem4</code>, <code>RewardAmount1</code>, <code>RewardAmount2</code>, <code>RewardAmount3</code>, <code>RewardAmount4</code>, <code>ItemDrop1</code>, <code>ItemDrop2</code>, <code>ItemDrop3</code>, <code>ItemDrop4</code>, <code>ItemDropQuantity1</code>, <code>ItemDropQuantity2</code>, <code>ItemDropQuantity3</code>, <code>ItemDropQuantity4</code>, <code>RewardChoiceItemID1</code>, <code>RewardChoiceItemID2</code>, <code>RewardChoiceItemID3</code>, <code>RewardChoiceItemID4</code>, <code>RewardChoiceItemID5</code>, <code>RewardChoiceItemID6</code>, <code>RewardChoiceItemQuantity1</code>, <code>RewardChoiceItemQuantity2</code>, <code>RewardChoiceItemQuantity3</code>, <code>RewardChoiceItemQuantity4</code>, <code>RewardChoiceItemQuantity5</code>, <code>RewardChoiceItemQuantity6</code>, <code>RewardChoiceItemDisplayID1</code>, <code>RewardChoiceItemDisplayID2</code>, <code>RewardChoiceItemDisplayID3</code>, <code>RewardChoiceItemDisplayID4</code>, <code>RewardChoiceItemDisplayID5</code>, <code>RewardChoiceItemDisplayID6</code>, <code>POIContinent</code>, <code>POIx</code>, <code>POIy</code>, <code>POIPriority</code>, <code>RewardTitle</code>, <code>RewardArenaPoints</code>, <code>RewardFactionID1</code>, <code>RewardFactionID2</code>, <code>RewardFactionID3</code>, <code>RewardFactionID4</code>, <code>RewardFactionID5</code>, <code>RewardFactionValue1</code>, <code>RewardFactionValue2</code>, <code>RewardFactionValue3</code>, <code>RewardFactionValue4</code>, <code>RewardFactionValue5</code>, <code>RewardFactionCapIn1</code>, <code>RewardFactionCapIn2</code>, <code>RewardFactionCapIn3</code>, <code>RewardFactionCapIn4</code>, <code>RewardFactionCapIn5</code>, <code>RewardFactionOverride1</code>, <code>RewardFactionOverride2</code>, <code>RewardFactionOverride3</code>, <code>RewardFactionOverride4</code>, <code>RewardFactionOverride5</code>, <code>RewardFactionFlags</code>, <code>AreaGroupID</code>, <code>TimeAllowed</code>, <code>AllowableRaces</code>, <code>TreasurePickerID</code>, <code>Expansion</code>, <code>ManagedWorldStateID</code>, <code>QuestSessionBonus</code>, <code>LogTitle</code>, <code>LogDescription</code>, <code>QuestDescription</code>, <code>AreaDescription</code>, <code>QuestCompletionLog</code>, <code>RewardCurrencyID1</code>, <code>RewardCurrencyID2</code>, <code>RewardCurrencyID3</code>, <code>RewardCurrencyID4</code>, <code>RewardCurrencyQty1</code>, <code>RewardCurrencyQty2</code>, <code>RewardCurrencyQty3</code>, <code>RewardCurrencyQty4</code>, <code>PortraitGiverText</code>, <code>PortraitGiverName</code>, <code>PortraitTurnInText</code>, <code>PortraitTurnInName</code>, <code>AcceptedSoundKitID</code>, <code>CompleteSoundKitID</code>, <code>VerifiedBuild</code><br> <strong>quest_v2:</strong><br> <code>ID</code>, <code>UniqueBitFlag</code>, <code>VerifiedBuild</code><br> <strong>quest_visual_effect:</strong><br> <code>ID</code>, <code>Index</code>, <code>VisualEffect</code>, <code>VerifiedBuild</code><br> <strong>sniff_data:</strong><br> <code>Build</code>, <code>SniffName</code>, <code>ObjectType</code>, <code>Id</code>, <code>Data</code><br> <strong>spell_aura_options:</strong><br> <code>ID</code>, <code>DifficultyID</code>, <code>CumulativeAura</code>, <code>ProcCategoryRecovery</code>, <code>ProcChance</code>, <code>ProcCharges</code>, <code>SpellProcsPerMinuteID</code>, <code>ProcTypeMask1</code>, <code>ProcTypeMask2</code>, <code>SpellID</code>, <code>VerifiedBuild</code><br> <strong>spell_aura_restrictions:</strong><br> <code>ID</code>, <code>DifficultyID</code>, <code>CasterAuraState</code>, <code>TargetAuraState</code>, <code>ExcludeCasterAuraState</code>, <code>ExcludeTargetAuraState</code>, <code>CasterAuraSpell</code>, <code>TargetAuraSpell</code>, <code>ExcludeCasterAuraSpell</code>, <code>ExcludeTargetAuraSpell</code>, <code>SpellID</code>, <code>VerifiedBuild</code><br> <strong>spell_categories:</strong><br> <code>ID</code>, <code>DifficultyID</code>, <code>Category</code>, <code>DefenseType</code>, <code>DispelType</code>, <code>Mechanic</code>, <code>PreventionType</code>, <code>StartRecoveryCategory</code>, <code>ChargeCategory</code>, <code>SpellID</code>, <code>VerifiedBuild</code><br> <strong>spell_cooldowns:</strong><br> <code>ID</code>, <code>DifficultyID</code>, <code>CategoryRecoveryTime</code>, <code>RecoveryTime</code>, <code>StartRecoveryTime</code>, <code>SpellID</code>, <code>VerifiedBuild</code><br> <strong>spell_effect:</strong><br> <code>ID</code>, <code>EffectAura</code>, <code>DifficultyID</code>, <code>EffectIndex</code>, <code>Effect</code>, <code>EffectAmplitude</code>, <code>EffectAttributes</code>, <code>EffectAuraPeriod</code>, <code>EffectBonusCoefficient</code>, <code>EffectChainAmplitude</code>, <code>EffectChainTargets</code>, <code>EffectItemType</code>, <code>EffectMechanic</code>, <code>EffectPointsPerResource</code>, <code>EffectPosFacing</code>, <code>EffectRealPointsPerLevel</code>, <code>EffectTriggerSpell</code>, <code>BonusCoefficientFromAP</code>, <code>PvpMultiplier</code>, <code>Coefficient</code>, <code>Variance</code>, <code>ResourceCoefficient</code>, <code>GroupSizeBasePointsCoefficient</code>, <code>EffectBasePoints</code>, <code>ScalingClass</code>, <code>EffectMiscValue1</code>, <code>EffectMiscValue2</code>, <code>EffectRadiusIndex1</code>, <code>EffectRadiusIndex2</code>, <code>EffectSpellClassMask1</code>, <code>EffectSpellClassMask2</code>, <code>EffectSpellClassMask3</code>, <code>EffectSpellClassMask4</code>, <code>ImplicitTarget1</code>, <code>ImplicitTarget2</code>, <code>SpellID</code>, <code>VerifiedBuild</code><br>
-**spell_name: **<br> <code>ID</code>, <code>Name</code>, <code>VerifiedBuild</code><br> <strong>spell_misc:</strong><br> <code>ID</code>, <code>Attributes1</code>, <code>Attributes2</code>, <code>Attributes3</code>, <code>Attributes4</code>, <code>Attributes5</code>, <code>Attributes6</code>, <code>Attributes7</code>, <code>Attributes8</code>, <code>Attributes9</code>, <code>Attributes10</code>, <code>Attributes11</code>, <code>Attributes12</code>, <code>Attributes13</code>, <code>Attributes14</code>, <code>Attributes15</code>, <code>DifficultyID</code>, <code>CastingTimeIndex</code>, <code>DurationIndex</code>, <code>RangeIndex</code>, <code>SchoolMask</code>, <code>Speed</code>, <code>LaunchDelay</code>, <code>MinDuration</code>, <code>SpellIconFileDataID</code>, <code>ActiveIconFileDataID</code>, <code>ContentTuningID</code>, <code>ShowFutureSpellPlayerConditionID</code>, <code>SpellVisualScript</code>, <code>ActiveSpellVisualScript</code>, <code>SpellID</code>, <code>VerifiedBuild</code><br> <strong>spell_target_restrictions:</strong><br> <code>ID</code>, <code>DifficultyID</code>, <code>ConeDegrees</code>, <code>MaxTargets</code>, <code>MaxTargetLevel</code>, <code>TargetCreatureType</code>, <code>Targets</code>, <code>Width</code>, <code>SpellID</code>, <code>VerifiedBuild</code><br> <strong>summon_properties:</strong><br> <code>ID</code>, <code>Control</code>, <code>Faction</code>, <code>Title</code>, <code>Slot</code>, <code>Flags</code>, <code>VerifiedBuild</code><br> <strong>tact_key:</strong><br> <code>ID</code>, <code>Key1</code>, <code>Key2</code>, <code>Key3</code>, <code>Key4</code>, <code>Key5</code>, <code>Key6</code>, <code>Key7</code>, <code>Key8</code>, <code>Key9</code>, <code>Key10</code>, <code>Key11</code>, <code>Key12</code>, <code>Key13</code>, <code>Key14</code>, <code>Key15</code>, <code>Key16</code>, <code>VerifiedBuild</code><br> <strong>toy:</strong><br> <code>SourceText</code>, <code>ID</code>, <code>ItemID</code>, <code>Flags</code>, <code>SourceTypeEnum</code>, <code>VerifiedBuild</code><br> <strong>trainer:</strong><br> <code>Id</code>, <code>Type</code>, <code>Greeting</code>, <code>VerifiedBuild</code><br> <strong>trainer_spell:</strong><br> <code>TrainerId</code>, <code>SpellId</code>, <code>MoneyCost</code>, <code>ReqSkillLine</code>, <code>ReqSkillRank</code>, <code>ReqAbility1</code>, <code>ReqAbility2</code>, <code>ReqAbility3</code>, <code>ReqLevel</code>, <code>VerifiedBuild</code><br> <strong>vehicle_template_accessory:</strong><br> <code>entry</code>, <code>accessory_entry</code>, <code>seat_id</code>, <code>minion</code>, <code>description</code>, <code>summontype</code>, <code>summontimer</code><br> <strong>weather_update:</strong><br> <code>map_id</code>, <code>zone_id</code>, <code>weather_state</code>, <code>grade</code>, <code>unk</code></p>
+{% include warning.html content="There is no guaranteed safe way to gather sniffs, and you may face an account ban or suspension. Do this only at your own risk of your account and lost invested progress." %}
 
 ## Where to send sniffs
 
 To contribute to AzerothCore with sniffs, upload the pkt file to [https://forms.gle/Y1Ka3wy11egTmF5y8](https://forms.gle/Y1Ka3wy11egTmF5y8).
 
-{% include warning.html content="Do not sell or publically post your pkt file as it contains highly sensitive information identifying the sniffing account used, from ip address, billing name, friends list, and various other personal information you do not want to have released on the internet." %}
+{% include warning.html content="Do not sell or publicly post your pkt file as it contains highly sensitive information identifying the sniffing account used, from ip address, billing name, friends list, and various other personal information you do not want to have released on the internet." %}
+
+## Starting off
+
+1. Ensure your WoW `Cache` folder is cleared before starting your WoW client.
+2. Ensure the proper version of the sniffer for your client is obtained and running before you start your WoW client. Keep the sniffer outside of the WoW folder.
+3. Start the game and log in.
+4. Play. The sniff is written to the `dump` folder next to the sniffer.
+5. When you are done, close WoW normally and wait a few seconds for the sniffer to close by itself.
+
+## What is sniffed while logging and playing
+
+Anything that causes a packet to be sent or received gets logged by the sniffer.
+
+| When | What is logged |
+| --- | --- |
+| At login | Everything from your **account** information, such as user name, full name for billing, expansions authorization, bnet friends list, and bshop transactions. |
+| At character creation and character selection | Character names, class and race variations, and realm information. |
+| During game play | Area information within visible range: NPCs, gameobjects, attack rotations, spells, auras, holiday content, phases, various stats, gossips, cutscene triggers and placements. |
+
+## Obtaining specifics being logged
+
+**Visual range** means the object only has to be visible to your character. **Interacted with** means you have to click it, talk to it or use it.
+
+{% include note.html content="This list comes from the TrinityCore wiki and was written with the retail client in mind. For AzerothCore the most useful sniffs are those of WotLK Classic (3.4.x), then other versions where the content is unchanged. Some entries below, such as the pet journal, transmogs and the Brawlpub, do not exist in a WotLK client." %}
+
+### NPCs
+
+| What | How to get it logged |
+| --- | --- |
+| Display id | Just be in visual range. |
+| Stats | Visual range. |
+| Broadcasting random speech | Ensure you are in visible range. |
+| Emotes | Ensure you are in visible range. |
+| Equipment, gear load out | Just be in visual range. |
+| NPC flag | Visual range, and must be interacted with. |
+| Gossips | Must be interacted with. Each gossip option must be clicked on. |
+| Professions list | Must be interacted with and viewed, does not have to be bought. |
+| Vendor list | Must be interacted with and viewed, does not have to be bought. |
+| Quest start, quest end | Must be in visible range with the `!` or `?` showing. Best interacted with to ensure the proper quest name is shown. |
+| Loot | Kill the NPC and loot it. Loot only becomes accurate with many sniffs, the way Wowhead mines its data, since a single person will never kill a mob a thousand times. |
+| Spell ids, effects and visuals | Visual range, and if possible be the receiving victim. |
+| Attack rotation | Visual range. |
+| Scripting | Visual range, and/or interaction. |
+| Waypoints | Just be in visual range. You may have to follow the NPC to ensure accurate points and scripted random scenes are logged. |
+
+### Gameobjects
+
+| What | How to get it logged |
+| --- | --- |
+| Display id | Just be in visual range. |
+| Gameobject flag | Visual range, and must be interacted with. |
+| Type | Just be in visual range if it is not interactive. If it is interactive, you will need to click it. |
+| Gossips | Must be interacted with. Each gossip option must be clicked on. |
+| Quest start, quest end | Must be in visible range with the `!` or `?` showing. Best interacted with to ensure the proper quest name is shown. |
+| Loot | Must be interacted with. If it is profession related, you must have the profession to view the loot. As with NPCs, loot only becomes accurate with many sniffs. |
+| Scripting | Visual range, and/or interaction. |
+| Waypoints | Just be in visual range. You may have to ride the transport or flight path to ensure accurate points and scripted random scenes are logged. |
+
+### Pets
+
+Same as [NPCs](#npcs), with a few exceptions:
+
+| What | How to get it logged |
+| --- | --- |
+| Abilities | The pet must be captured and the pet journal viewed. |
+| Stats | Must be viewed, as they vary by rarity and zone. |
+
+### Mounts
+
+Same as [NPCs](#npcs), with a few exceptions:
+
+| What | How to get it logged |
+| --- | --- |
+| Select stats | The mount must be used to have its stats logged. |
+| Restrictions | The mount must be used to see which restrictions are allowed, denied or both. |
+
+### Items
+
+Same as [Gameobjects](#gameobjects), with a few exceptions:
+
+| What | How to get it logged |
+| --- | --- |
+| Quest start, in progress, end | Use the item, and/or have it in your possession for quest progression. |
+| Spell item | The item must be used. |
+| Charges | The item only has to be viewed or in your possession. |
+| Restrictions | The item only has to be viewed or in your possession. |
+
+### Spells and auras
+
+| What | How to get it logged |
+| --- | --- |
+| Player spells | Must be both acquired and used. |
+| Stats, display and effects | Must be used and/or viewed within visible range. |
+| Receiving effects | Must be cast on self or on a target by the caster who is sniffing. |
+| Damaging effects | Must be cast on self or on a target by the caster who is sniffing. |
+
+### Quests
+
+| What | How to get it logged |
+| --- | --- |
+| Flags | The quest must be accepted. Accept, abandon and accept again to ensure phasing is captured, if any. |
+| Quest rewards | The quest must be accepted and completed at turn in, to ensure special boosted rewards are logged. |
+| POI, bread crumbs | The quest must be accepted and in progress. View the map to ensure area POIs are registered. |
+
+### Phasing
+
+For quest, NPC and gameobject phase ids alike: if there is special phasing, take the quest, abandon it and retake it to ensure logging, if possible.
+
+### Transport, map, zone and area
+
+| What | How to get it logged |
+| --- | --- |
+| Ids | Just be present in the map, zone or area for its id to be logged. |
+| Spell id | Be present before, during and/or after the spell effect of the area, whichever applies. Bizmo's Brawlpub is a good example, as you need the brawler invitation consumed to be present in the area. So is the Horde brawler arena, which has a VIP blimp. |
+
+### Calendar and UI
+
+Anything dealing with these must be viewed and interacted with.
+
+### Transmogs
+
+Anything dealing with these must be obtained and viewed from the journal or the transmogrifier.
+
+## Fields that are Sniffed
+
+A column is "sniffed" when the retail server sent its value to the client, so a parsed sniff shows it. These values are not to be changed without a sniff that shows the new value.
+
+The lists below are the fields [WowPacketParser](https://github.com/TrinityCore/WowPacketParser) reads for 3.3.5a and WotLK Classic (3.4.x), limited to the tables and columns that exist in the AzerothCore world database. Primary keys are left out.
+
+{% include note.html content="<code>VerifiedBuild</code> says how far a row is verified. A positive value is the client build of the sniff that validated the row. 0 means the row has not been parsed from a sniff, and -1 is a placeholder until proper data is found. A negative client build means the row was parsed from that build and edited by hand afterwards, so it is no longer plain sniffed data." %}
+
+### Query responses
+
+Static data the client asks for once per entry and keeps in its cache: names, types, template data. It is the same for every player and **never changes at runtime**.
+
+| Table | Sniffed columns |
+| --- | --- |
+| [creature_template](creature_template) | `name`, `subname`, `IconName`, `type_flags`, `type`, `family`, `rank`, `KillCredit1`, `KillCredit2`, `HealthModifier`, `ManaModifier`, `RacialLeader`, `movementId` |
+| [creature_template_model](creature_template_model) | `CreatureDisplayID`. `Probability` is only present in Classic and retail sniffs, 3.3.5 clients do not receive it. |
+| [creature_questitem](creature_questitem), [gameobject_questitem](gameobject_questitem) | `ItemId` |
+| [gameobject_template](gameobject_template) | `type`, `displayId`, `name`, `IconName`, `castBarCaption`, `unk1`, `size`, `Data0` to `Data23` |
+| [item_template](item_template) | Every column except `ScriptName`, `DisenchantID`, `FoodType`, `minMoneyLoot`, `maxMoneyLoot`, `flagsCustom`, `spellppmRate_1` to `spellppmRate_5`. The proc rates are server-side: the item query carries the charges and cooldowns of each spell, but no rate. |
+| [quest_template](quest_template) | Every column |
+| [quest_poi](quest_poi) | `ObjectiveIndex`, `MapID`, `WorldMapAreaId`, `Floor`, `Priority`, `Flags` |
+| [quest_poi_points](quest_poi_points) | `X`, `Y` |
+| [page_text](page_text) | `Text`, `NextPageID` |
+| [npc_text](npc_text) | `text0_0` to `text7_1`, `lang0` to `lang7`, `Probability0` to `Probability7`, `em0_0` to `em7_5` in a 3.3.5 sniff. WotLK Classic (3.4.x) sends `Probability0` to `Probability7` and the broadcast text ids instead of the texts. |
+
+### Object updates
+
+The state an object had while the sniffer saw it: level, faction, flags, speeds, model, equipment, auras, position. This is **runtime state**. Scripts, auras and combat change it, so one sniff is a snapshot and several captures of an idle spawn are compared.
+
+| Table | Sniffed columns |
+| --- | --- |
+| [creature_template](creature_template) | `minlevel`, `maxlevel`, `faction`, `npcflag`, `speed_walk`, `speed_run`, `BaseAttackTime`, `RangeAttackTime`, `unit_class`, `unit_flags`, `unit_flags2`, `dynamicflags`, `VehicleId`, `HoverHeight` |
+| [creature_template_model](creature_template_model) | `DisplayScale` |
+| [creature_model_info](creature_model_info) | `BoundingRadius`, `CombatReach` |
+| [creature_equip_template](creature_equip_template) | `ItemID1`, `ItemID2`, `ItemID3` |
+| `creature_template_addon`, [creature_addon](creature_addon) | `mount`, `bytes1`, `bytes2`, `emote`, `auras` |
+| [gameobject_template_addon](gameobject_template_addon) | `faction`, `flags` |
+| [creature](creature) | `id`, `map`, `position_x`, `position_y`, `position_z`, `orientation`, `npcflag`, `unit_flags`, `dynamicflags`, `CreateObject` |
+| [gameobject](gameobject) | `id`, `map`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0` to `rotation3`, `animprogress`, `state` |
+| [gameobject_addon](gameobject_addon) | `parent_rotation0` to `parent_rotation3` |
+
+{% include important.html content="WowPacketParser edits some of these values before it writes the SQL: player factions become 35, loot and tap bits and a set of &quot;disallowed&quot; unit flags are cleared, and trainer flags are guessed from the subname. Read flags from the parsed sniff, not from the generated SQL." %}
+
+### Interaction packets
+
+What the server answers when the sniffer talks to, trades with or quests at an NPC. It is only in the sniff if the sniffer did it.
+
+| Table | Sniffed columns |
+| --- | --- |
+| [creature_text](creature_text) | `Text`, `Type`, `Language`. Nothing else of the row is in the chat packet. |
+| [creature_template](creature_template) | `gossip_menu_id` |
+| [gossip_menu](gossip_menu) | `MenuID`, `TextID` |
+| [gossip_menu_option](gossip_menu_option) | `OptionIcon`, `OptionText`, `BoxCoded`, `BoxMoney`, `BoxText` |
+| [points_of_interest](points_of_interest) | `PositionX`, `PositionY`, `Icon`, `Flags`, `Importance`, `Name` |
+| [npc_vendor](npc_vendor) | `item`, `slot`, `maxcount`, `ExtendedCost` |
+| [trainer](trainer) | `Type`, `Greeting` |
+| [trainer_spell](trainer_spell) | `MoneyCost`, `ReqSkillLine`, `ReqSkillRank`, `ReqAbility1` to `ReqAbility3`, `ReqLevel` |
+| [quest_details](quest_details) | `Emote1` to `Emote4`, `EmoteDelay1` to `EmoteDelay4` |
+| [quest_offer_reward](quest_offer_reward) | `Emote1` to `Emote4`, `EmoteDelay1` to `EmoteDelay4`, `RewardText` |
+| [quest_request_items](quest_request_items) | `EmoteOnComplete`, `EmoteOnIncomplete`, `CompletionText` |
+| [quest_greeting](quest_greeting) | `GreetEmoteType`, `GreetEmoteDelay`, `Greeting` |
+
+### Other packets
+
+Sent in situations that have nothing to do with talking to an NPC. Each one needs its own situation to end up in the sniff.
+
+| Table | Sniffed columns | How to get it logged |
+| --- | --- | --- |
+| [playercreateinfo](playercreateinfo) | `map`, `zone`, `position_x`, `position_y`, `position_z` | Taken from the character list, and only for a character flagged as first login. Create a new character of that race and class and start sniffing before you log in with it for the first time. The character list has no facing: the parser writes `orientation` as 0, which is a default and not a sniffed value. |
+| [creature_template_spell](creature_template_spell) | `Spell` | The action bar the server sends when you control the creature: a pet, a possessed or charmed creature, or a vehicle. |
+| [spell_target_position](spell_target_position) | `MapID`, `PositionX`, `PositionY`, `PositionZ` | The destination of a spell cast, so the spell has to be cast while you are in range to see it. |
+
+### Derived by the parser
+
+WowPacketParser writes these columns, but it builds them from other packets or from the database it is connected to. They are a starting point to check against the parsed sniff, not evidence by themselves.
+
+| Table | Columns | Where the value comes from |
+| --- | --- | --- |
+| [creature_text](creature_text), [gossip_menu_option](gossip_menu_option) | `BroadcastTextId`, `OptionBroadcastTextID`, `BoxBroadcastTextID` | The parser looks the sniffed text up in [broadcast_text](broadcast_text). The id itself is not in the packet. |
+| [npc_text](npc_text) | `BroadcastTextID0` to `BroadcastTextID7` | In a 3.3.5 sniff the parser looks the sniffed texts up in [broadcast_text](broadcast_text). WotLK Classic (3.4.x) is different: its text query response sends these ids and their probabilities, and no texts, so there the ids are packet data. |
+| [creature_text](creature_text) | `Emote`, `Sound` | An emote or sound packet of the same creature seen within one second of the text. The emote is a separate packet that usually arrives about 200 ms before the text, so the pairing is a guess. |
+| [gossip_menu_option](gossip_menu_option) | `OptionType`, `OptionNpcFlag` | Guessed from the flags of the NPC. |
+| [gossip_menu_option](gossip_menu_option) | `ActionMenuID`, `ActionPoiID` | The menu or point of interest that followed the click. |
+| [creature](creature), [gameobject](gameobject) | `zoneId`, `areaId`, `phaseMask`, `spawnMask` | The zone, area, phase and difficulty of the sniffing player when the object appeared, not a property the server sent for the object. |
+| [creature](creature) | `equipment_id` | An index the parser assigns. |
+| [creature_queststarter](creature_queststarter), [creature_questender](creature_questender), [gameobject_queststarter](gameobject_queststarter), [gameobject_questender](gameobject_questender) | All | Built from the quest giver packets. |
+| [vehicle_template_accessory](vehicle_template_accessory), [npc_spellclick_spells](npc_spellclick_spells), [waypoint_data](waypoint_data) | All | Built from movement, vehicle and spell packets. |
+
+### Not held back for a sniff
+
+A row whose `VerifiedBuild` is 0 is not backed by a sniff. Improving such a row needs a source, such as Wowhead, but it does not need a sniff. A row with a build number in `VerifiedBuild` holds sniffed data and falls under the rules above.
+
+The `*_locale` tables are not held back for sniffs at all. A sniff of a client in another language would carry the same texts, but those sniffs are not expected to arrive, so translations from Wowhead and translations made by hand are accepted. A reasonable improvement by a native speaker is accepted as well, as long as the row has `VerifiedBuild` 0.
+
+### Not sniffed
+
+WowPacketParser has to fill these columns to produce a row, but the value is a **placeholder or a default**:
+
+| Table | Columns |
+| --- | --- |
+| [creature](creature) | `guid`, `spawntimesecs`, `wander_distance`, `MovementType`, `currentwaypoint`, `curhealth`, `curmana` |
+| [gameobject](gameobject) | `guid`, `spawntimesecs` |
+| [creature_addon](creature_addon), `creature_template_addon` | `path_id` |
+| [creature_text](creature_text) | `GroupID`, `ID`, `Probability`, `Duration`, `TextRange`, `comment` |
+| [npc_vendor](npc_vendor) | `incrtime` |
+
+`speed_swim` and `speed_flight` of [creature_template](creature_template) are a case of their own. An object update carries every movement speed of the creature, swim and flight included, but as the speed it had at that moment. The parser only writes `speed_walk` and `speed_run`. A swim or flight speed read from a sniff has to be turned into the template's multiplier, and checked for effects active at the time, before it is used.
+
+These columns and tables are **server-side** and never part of a sniff:
+
+- [creature_template](creature_template): `AIName`, `ScriptName`, `flags_extra`, `exp`, `dmgschool`, `DamageModifier`, `ArmorModifier`, `ExperienceModifier`, `BaseVariance`, `RangeVariance`, `detection_range`, `lootid`, `pickpocketloot`, `skinloot`, `mingold`, `maxgold`, `RegenHealth`, `CreatureImmunitiesId`, `difficulty_entry_1` to `difficulty_entry_3`.
+- Whole tables such as [quest_template_addon](quest_template_addon), [creature_template_movement](creature_template_movement), `creature_movement_override`, the `*_loot_template` tables, [smart_scripts](smart_scripts), [conditions](conditions) and the `spell_*` script and proc tables.
+- [broadcast_text](broadcast_text) is client data (DBC/DB2) in later clients. Its content comes from those, not from a 3.3.5 sniff.
 
 <!-- ## How to get access to sniffed data
 

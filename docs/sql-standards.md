@@ -159,6 +159,8 @@ UPDATE `table_1` SET `field_1` = 'someValue' WHERE `entry` IN (1000, 2000, 3000)
 
 For fields in the database where we work with flags, it is always preferred that we add or remove flags instead of overriding them.
 
+Many flag fields, such as `unit_flags`, `npcflag` and `dynamicflags`, hold sniffed values. Before changing one, check [Fields that are Sniffed](sniffing-and-parsing#fields-that-are-sniffed): a sniffed value is only changed with a sniff that shows the new value.
+
 Wrong:
 
 ```sql
