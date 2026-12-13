@@ -151,7 +151,7 @@ A column is "sniffed" when the retail server sent its value to the client, so a 
 
 The lists below are the fields [WowPacketParser](https://github.com/TrinityCore/WowPacketParser) reads for 3.3.5a and WotLK Classic (3.4.x), limited to the tables and columns that exist in the AzerothCore world database. Primary keys are left out.
 
-{% include note.html content="<code>VerifiedBuild</code> holds the client build of the sniff that validated the row. 0 means the row is not backed by a sniff." %}
+{% include note.html content="<code>VerifiedBuild</code> says how far a row is verified. A positive value is the client build of the sniff that validated the row. 0 means the row has not been parsed from a sniff, and -1 is a placeholder until proper data is found. A negative client build means the row was parsed from that build and edited by hand afterwards, so it is no longer plain sniffed data." %}
 
 ### Query responses
 
@@ -163,12 +163,12 @@ Static data the client asks for once per entry and keeps in its cache: names, ty
 | [creature_template_model](creature_template_model) | `CreatureDisplayID`. `Probability` is only present in Classic and retail sniffs, 3.3.5 clients do not receive it. |
 | [creature_questitem](creature_questitem), [gameobject_questitem](gameobject_questitem) | `ItemId` |
 | [gameobject_template](gameobject_template) | `type`, `displayId`, `name`, `IconName`, `castBarCaption`, `unk1`, `size`, `Data0` to `Data23` |
-| [item_template](item_template) | Every column except `ScriptName`, `DisenchantID`, `FoodType`, `minMoneyLoot`, `maxMoneyLoot`, `flagsCustom` |
+| [item_template](item_template) | Every column except `ScriptName`, `DisenchantID`, `FoodType`, `minMoneyLoot`, `maxMoneyLoot`, `flagsCustom`, `spellppmRate_1` to `spellppmRate_5`. The proc rates are server-side: the item query carries the charges and cooldowns of each spell, but no rate. |
 | [quest_template](quest_template) | Every column |
 | [quest_poi](quest_poi) | `ObjectiveIndex`, `MapID`, `WorldMapAreaId`, `Floor`, `Priority`, `Flags` |
 | [quest_poi_points](quest_poi_points) | `X`, `Y` |
 | [page_text](page_text) | `Text`, `NextPageID` |
-| [npc_text](npc_text) | `text0_0` to `text7_1`, `lang0` to `lang7`, `Probability0` to `Probability7`, `em0_0` to `em7_5` |
+| [npc_text](npc_text) | `text0_0` to `text7_1`, `lang0` to `lang7`, `Probability0` to `Probability7`, `em0_0` to `em7_5` in a 3.3.5 sniff. WotLK Classic (3.4.x) sends `Probability0` to `Probability7` and the broadcast text ids instead of the texts. |
 
 ### Object updates
 
@@ -200,7 +200,6 @@ What the server answers when the sniffer talks to, trades with or quests at an N
 | [gossip_menu_option](gossip_menu_option) | `OptionIcon`, `OptionText`, `BoxCoded`, `BoxMoney`, `BoxText` |
 | [points_of_interest](points_of_interest) | `PositionX`, `PositionY`, `Icon`, `Flags`, `Importance`, `Name` |
 | [npc_vendor](npc_vendor) | `item`, `slot`, `maxcount`, `ExtendedCost` |
-| `npc_trainer` | `MoneyCost`, `ReqSkillLine`, `ReqSkillRank`, `ReqLevel` |
 | [trainer](trainer) | `Type`, `Greeting` |
 | [trainer_spell](trainer_spell) | `MoneyCost`, `ReqSkillLine`, `ReqSkillRank`, `ReqAbility1` to `ReqAbility3`, `ReqLevel` |
 | [quest_details](quest_details) | `Emote1` to `Emote4`, `EmoteDelay1` to `EmoteDelay4` |
@@ -214,7 +213,7 @@ Sent in situations that have nothing to do with talking to an NPC. Each one need
 
 | Table | Sniffed columns | How to get it logged |
 | --- | --- | --- |
-| [playercreateinfo](playercreateinfo) | `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation` | Taken from the character list, and only for a character flagged as first login. Create a new character of that race and class and start sniffing before you log in with it for the first time. |
+| [playercreateinfo](playercreateinfo) | `map`, `zone`, `position_x`, `position_y`, `position_z` | Taken from the character list, and only for a character flagged as first login. Create a new character of that race and class and start sniffing before you log in with it for the first time. The character list has no facing: the parser writes `orientation` as 0, which is a default and not a sniffed value. |
 | [creature_template_spell](creature_template_spell) | `Spell` | The action bar the server sends when you control the creature: a pet, a possessed or charmed creature, or a vehicle. |
 | [spell_target_position](spell_target_position) | `MapID`, `PositionX`, `PositionY`, `PositionZ` | The destination of a spell cast, so the spell has to be cast while you are in range to see it. |
 
@@ -224,7 +223,8 @@ WowPacketParser writes these columns, but it builds them from other packets or f
 
 | Table | Columns | Where the value comes from |
 | --- | --- | --- |
-| [creature_text](creature_text), [gossip_menu_option](gossip_menu_option), [npc_text](npc_text) | `BroadcastTextId`, `OptionBroadcastTextID`, `BoxBroadcastTextID`, `BroadcastTextID0` to `BroadcastTextID7` | The parser looks the sniffed text up in [broadcast_text](broadcast_text). The id itself is not in the packet. |
+| [creature_text](creature_text), [gossip_menu_option](gossip_menu_option) | `BroadcastTextId`, `OptionBroadcastTextID`, `BoxBroadcastTextID` | The parser looks the sniffed text up in [broadcast_text](broadcast_text). The id itself is not in the packet. |
+| [npc_text](npc_text) | `BroadcastTextID0` to `BroadcastTextID7` | In a 3.3.5 sniff the parser looks the sniffed texts up in [broadcast_text](broadcast_text). WotLK Classic (3.4.x) is different: its text query response sends these ids and their probabilities, and no texts, so there the ids are packet data. |
 | [creature_text](creature_text) | `Emote`, `Sound` | An emote or sound packet of the same creature seen within one second of the text. The emote is a separate packet that usually arrives about 200 ms before the text, so the pairing is a guess. |
 | [gossip_menu_option](gossip_menu_option) | `OptionType`, `OptionNpcFlag` | Guessed from the flags of the NPC. |
 | [gossip_menu_option](gossip_menu_option) | `ActionMenuID`, `ActionPoiID` | The menu or point of interest that followed the click. |
@@ -251,9 +251,11 @@ WowPacketParser has to fill these columns to produce a row, but the value is a *
 | [creature_text](creature_text) | `GroupID`, `ID`, `Probability`, `Duration`, `TextRange`, `comment` |
 | [npc_vendor](npc_vendor) | `incrtime` |
 
+`speed_swim` and `speed_flight` of [creature_template](creature_template) are a case of their own. An object update carries every movement speed of the creature, swim and flight included, but as the speed it had at that moment. The parser only writes `speed_walk` and `speed_run`. A swim or flight speed read from a sniff has to be turned into the template's multiplier, and checked for effects active at the time, before it is used.
+
 These columns and tables are **server-side** and never part of a sniff:
 
-- [creature_template](creature_template): `AIName`, `ScriptName`, `flags_extra`, `exp`, `dmgschool`, `DamageModifier`, `ArmorModifier`, `ExperienceModifier`, `BaseVariance`, `RangeVariance`, `speed_swim`, `speed_flight`, `detection_range`, `lootid`, `pickpocketloot`, `skinloot`, `mingold`, `maxgold`, `RegenHealth`, `CreatureImmunitiesId`, `difficulty_entry_1` to `difficulty_entry_3`.
+- [creature_template](creature_template): `AIName`, `ScriptName`, `flags_extra`, `exp`, `dmgschool`, `DamageModifier`, `ArmorModifier`, `ExperienceModifier`, `BaseVariance`, `RangeVariance`, `detection_range`, `lootid`, `pickpocketloot`, `skinloot`, `mingold`, `maxgold`, `RegenHealth`, `CreatureImmunitiesId`, `difficulty_entry_1` to `difficulty_entry_3`.
 - Whole tables such as [quest_template_addon](quest_template_addon), [creature_template_movement](creature_template_movement), `creature_movement_override`, the `*_loot_template` tables, [smart_scripts](smart_scripts), [conditions](conditions) and the `spell_*` script and proc tables.
 - [broadcast_text](broadcast_text) is client data (DBC/DB2) in later clients. Its content comes from those, not from a 3.3.5 sniff.
 
