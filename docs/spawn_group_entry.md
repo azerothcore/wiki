@@ -6,7 +6,7 @@
 
 Lets a [spawn group](spawn_group) set the entries of its members, with limits on how many members can hold each entry. It is meant for packs whose composition varies but follows rules, for example "3 or 4 creatures, at least one of each kind". The mechanism follows the spawn groups of cMaNGOS.
 
-A group with rows here decides the entry of each of its members. The members' own [creature.id](creature#id) / [gameobject.id](gameobject#id), and any rows they have in [creature\_spawn\_entry](creature_spawn_entry) / [gameobject\_spawn\_entry](gameobject_spawn_entry), are ignored.
+A group with rows here decides the entry of each of its members. The members' own [creature.id](creature#id) / [gameobject.id](gameobject#id), and any rows they have in [spawn\_entry](spawn_entry), are ignored.
 
 **How a group is rolled**
 
