@@ -153,6 +153,8 @@ The lists below are the fields [WowPacketParser](https://github.com/TrinityCore/
 
 {% include note.html content="<code>VerifiedBuild</code> says how far a row is verified. A positive value is the client build of the sniff that validated the row. 0 means the row has not been parsed from a sniff, and -1 is a placeholder until proper data is found. A negative client build means the row was parsed from that build and edited by hand afterwards, so it is no longer plain sniffed data." %}
 
+Texts are sniffed as the server sends them. Tokens such as `$N`, `$R` or `$B` are not filled in, the client does that when it shows the text. A sniffed text that holds the word itself (`troll`) where the database has a token (`$R`) is therefore the value to use.
+
 ### Query responses
 
 Static data the client asks for once per entry and keeps in its cache: names, types, template data. It is the same for every player and **never changes at runtime**.
