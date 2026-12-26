@@ -99,18 +99,17 @@ authserver.pdb
 worldserver.exe
 worldserver.pdb
 libmysql.dll
-legacy.dll
 libcrypto-3-x64.dll
 libssl-3-x64.dll
 ```
 
-有四个 DLL 文件需要手动添加到该文件夹中，你需要从以下目录复制它们：
+有三个 DLL 文件需要手动添加到该文件夹中，你需要从以下目录复制它们：
 
 {% include callout.html content="<b>libmysql.dll</b> → C:\Program Files\MySQL\MySQL Server 8.4\lib" type="primary" %}
 
 {% include note.html content="你的 libmysql.dll 版本需要与你运行的 MySQL Server 版本匹配。如果你更新了 MySQL 服务器，则需要重新编译核心并复制新的 dll 文件。" %}
 
-{% include callout.html content="<b>legacy.dll</b>、<b>libcrypto-3-x64.dll</b> 和 <b>libssl-3-x64.dll</b> → C:\OpenSSL-Win64\bin" type="primary" %}
+{% include callout.html content="<b>libcrypto-3-x64.dll</b> 和 <b>libssl-3-x64.dll</b> → C:\OpenSSL-Win64\bin" type="primary" %}
 
 在 **configs** 文件夹中，你应该找到：
 
