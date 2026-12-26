@@ -86,7 +86,6 @@ tableofcontents: 1
 
 - 我缺少 OpenSSL 的库文件，而且在仓库中找不到它们？
   - 你需要以下 dll 文件：
-    - legacy.dll
     - libcrypto-3-x64.dll
     - libssl-3-x64.dll
   - 你可以按照[核心安装](core-installation)指南找到这些库文件。

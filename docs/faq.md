@@ -86,7 +86,6 @@ If you have trouble installing or compiling AzerothCore read [Common Errors](com
 
 - I am missing the libraries for OpenSSL and can't seem to find them in the repository?
   - You need the following dlls:
-    - legacy.dll
     - libcrypto-3-x64.dll
     - libssl-3-x64.dll
   - You can follow the [Core Installation](core-installation) guide to find the libraries.

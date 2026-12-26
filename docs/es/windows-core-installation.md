@@ -97,18 +97,17 @@ authserver.pdb
 worldserver.exe
 worldserver.pdb
 libmysql.dll
-legacy.dll
 libcrypto-3-x64.dll
 libssl-3-x64.dll
 ```
 
-Hay cuatro archivos DLL que deben añadirse manualmente a esta carpeta, y debes copiarlos desde los siguientes directorios:
+Hay tres archivos DLL que deben añadirse manualmente a esta carpeta, y debes copiarlos desde los siguientes directorios:
 
 {% include callout.html content="**libmysql.dll** → C:\Program Files\MySQL\MySQL Server 8.4\lib" type="primary" %}
 
 {% include note.html content="La versión de tu libmysql.dll debe coincidir con la versión de MySQL Server que ejecutas. Si actualizas tu servidor MySQL, necesitas recompilar el core y copiar el nuevo archivo dll." %}
 
-{% include callout.html content="**legacy.dll**, **libcrypto-3-x64.dll** y **libssl-3-x64.dll** → C:\OpenSSL-Win64\bin" type="primary" %}
+{% include callout.html content="**libcrypto-3-x64.dll** y **libssl-3-x64.dll** → C:\OpenSSL-Win64\bin" type="primary" %}
 
 En la carpeta **configs** deberías encontrar:
 
