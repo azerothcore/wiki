@@ -4,9 +4,9 @@ tableofcontents: 1
 
 # 数据嗅探与解析（Sniffing & Parsing）
 
-本指南旨在帮助你使用 ymir 获取详尽的数据嗅探（sniff）。
+{% include important.html content="目前没有公开可用的嗅探器。本指南最初针对的 ymir 嗅探器已不再提供公开版本。请谨慎对待其他来源的副本：嗅探器能够访问你的账号信息。" %}
 
-本指南假定你已经熟悉 ymir 嗅探器的安装与运行：[https://github.com/TrinityCore/ymir](https://github.com/TrinityCore/ymir)
+本指南旨在帮助你获取详尽的数据嗅探（sniff），并假定你已经拥有可用的嗅探器并知道如何运行它。即使没有嗅探器，你仍然可以通过本指南了解嗅探数据包含的内容，以及如何解析已有的嗅探数据。
 
 解析（Parsing）涉及使用该工具对嗅探数据进行转换，相关说明和软件见：[https://github.com/TrinityCore/WowPacketParser](https://github.com/TrinityCore/WowPacketParser)
 

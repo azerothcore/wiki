@@ -4,9 +4,9 @@ tableofcontents: 1
 
 # Sniffing & Parsing
 
-Esta guía sirve para ayudar a obtener sniffs completos con ymir.
+{% include important.html content="Actualmente no hay ningún sniffer disponible públicamente. El sniffer ymir, para el que se escribió esta guía, ya no tiene versiones públicas. Ten cuidado con las copias de otras fuentes: un sniffer tiene acceso a la información de tu cuenta." %}
 
-Esta guía está escrita asumiendo que estás familiarizado tanto con la configuración como con la ejecución del sniffer ymir en: [https://github.com/TrinityCore/ymir](https://github.com/TrinityCore/ymir)
+Esta guía sirve para ayudar a obtener sniffs completos. Asume que ya tienes un sniffer que funciona y que sabes ejecutarlo. Si no tienes uno, puedes usarla igualmente para saber qué contiene un sniff y cómo parsear sniffs existentes.
 
 El parsing se ocupa de la traducción de los sniffs con la herramienta; instrucciones y software en: [https://github.com/TrinityCore/WowPacketParser](https://github.com/TrinityCore/WowPacketParser)
 
