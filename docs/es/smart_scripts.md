@@ -270,7 +270,7 @@ Esta es la probabilidad de que ocurra el evento como porcentaje de 0 a 100. Así
 | SMART_ACTION_RANDOM_PHASE | 30 | event_phase_mask 1 | event_phase_mask 2 | event_phase_mask 3 | event_phase_mask 4 | event_phase_mask 5 | event_phase_mask 6 | |
 | SMART_ACTION_RANDOM_PHASE_RANGE | 31 | event_phase_mask minimum | event_phase_mask maximum | | | | | |
 | SMART_ACTION_RESET_GOBJECT | 32 | | | | | | | Resetea el gameobject |
-| SMART_ACTION_CALL_KILLEDMONSTER | 33 | creature_template.entry | | | | | | Este es el ID de quest_template.RequiredNpcOrGo |
+| SMART_ACTION_CALL_KILLEDMONSTER | 33 | creature_template.entry | OnlyPlayer (0 = jugador y miembros del grupo elegibles, 1 = solo el jugador) | | | | | Este es el ID de quest_template.RequiredNpcOrGo |
 | SMART_ACTION_SET_INST_DATA | 34 | Field | Data | | Type (0 = SetData, 1 = SetBossState) | | | Establece Instance Data |
 | SMART_ACTION_SET_INST_DATA64 | 35 | Field | | | | | | Establece Instance Data uint64 |
 | SMART_ACTION_UPDATE_TEMPLATE | 36 | creature_template.entry | Update Level | | | | | Actualiza la creature_template al entry dado |
