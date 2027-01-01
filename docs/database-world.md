@@ -62,6 +62,7 @@
 
 ## E
 - [emotestextsound_dbc](emotestextsound_dbc)
+- [event_script_names](event_script_names)
 - [event_scripts](scripts)
 - [exploration_basexp](exploration_basexp)
 
