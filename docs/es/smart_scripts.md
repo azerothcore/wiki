@@ -110,7 +110,7 @@ INSERT INTO `event_script_names` (`Id`, `ScriptName`) VALUES
 
 La tabla anterior [event_scripts](scripts) sigue funcionando. Si el mismo evento tiene entradas en ambas tablas, se ejecutan ambos scripts y el servidor registra un error. Al convertir un evento, elimina sus filas antiguas de `event_scripts` para evitar ejecutarlo dos veces.
 
-Los nombres de scripts se cargan al iniciar; reinicia el worldserver después de cambiar esta tabla. Un `.reload` no es suficiente.
+Un `ScriptName` que no estaba en la base de datos al iniciar el worldserver requiere un reinicio. En los demás casos, `.reload event_scripts` también recarga esta tabla, y `.reload smart_scripts` recarga las filas de SmartAI.
 
 ### id
 
@@ -279,7 +279,7 @@ Esta es la probabilidad de que ocurra el evento como porcentaje de 0 a 100. Así
 | SMART_ACTION_FAIL_QUEST | 6 | QuestID | | | | | | Falla la quest del objetivo |
 | SMART_ACTION_OFFER_QUEST | 7 | quest_template.id | directAdd (0/1) | | | | | Añade la quest al objetivo |
 | SMART_ACTION_SET_REACT_STATE | 8 | ReactState | | | | | | React State. Puede ser Passive (0), Defensive (1), Aggressive (2). |
-| SMART_ACTION_ACTIVATE_GOBJECT | 9 | | | | | | | Activa el objeto |
+| SMART_ACTION_ACTIVATE_GOBJECT | 9 | Alternative (0 = estado normal, 1 = estado alternativo) | Tiempo en ms hasta que se restablece (0 = tiempo de cierre automático de gameobject_template) | | | | | Activa el objeto. El tiempo funciona con los goobers, y con las puertas y los botones que tienen un tiempo de cierre automático. Las puertas y los botones que no lo tienen nunca se restablecen por sí solos. |
 | SMART_ACTION_RANDOM_EMOTE | 10 | EmoteId1 | EmoteId2 | EmoteId3 | EmoteId4 | EmoteId5 | EmoteId6 | Reproduce un emote aleatorio |
 | SMART_ACTION_CAST | 11 | SpellId | [castFlags](#cast-flags) | [triggeredFlags](#triggered-flags) | limitTargets (0 = all) | | | Lanza el Spell ID sobre el/los objetivo(s) |
 | SMART_ACTION_SUMMON_CREATURE | 12 | creature_template.entry | Summon type | duration in ms | attackInvoker (0/1/2) | attackScriptOwner (0/1) | | Invoca una unidad; attackInvoker 1: ataca al objetivo; attackInvoker 2: ataca al invoker real |
