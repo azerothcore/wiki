@@ -44,6 +44,7 @@ La base de datos del mundo tiene información básicamente relacionada con criat
 - [disenchant_loot_template](loot_template)
 - [dungeon_access_requirements](dungeon_access_requirements)
 - [dungeon_access_template](dungeon_access_template)
+- [event_script_names](smart_scripts#event_script_names)
 - [event_scripts](event_scripts)
 - [exploration_basexp](exploration_basexp)
 - [fishing_loot_template](loot_template)

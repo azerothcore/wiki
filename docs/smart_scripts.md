@@ -64,6 +64,8 @@ The `smart_scripts` table has 31 attributes. It serves to make scripts in SQL la
 - EntryOrGuid < 0: `guid` of the creature / game object / etc.
 - **Depends on source_type.**
 
+For source type 3, use the event ID, not an object entry or GUID.
+
 When using GUID-specific SAI, the extra_flag DONT_OVERRIDE_ENTRY_SAI allows us to not require duplicating rows shared between all creatures of the same entry.
 
 For example, you can keep all movement-related scripting in the GUID script, while combat scripting is handled by the ENTRY script.
@@ -79,7 +81,36 @@ Object type: creature, game object, spell. see table below for values
 | SMART_SCRIPT_TYPE_CREATURE         | 0     |
 | SMART_SCRIPT_TYPE_GAMEOBJECT       | 1     |
 | SMART_SCRIPT_TYPE_AREATRIGGER      | 2     |
+| SMART_SCRIPT_TYPE_EVENT            | 3     |
 | SMART_SCRIPT_TYPE_TIMED_ACTIONLIST | 9     |
+
+For source type 3, bind the event ID to `SmartEventTrigger` in [event_script_names](#event_script_names), and use event type 87 for at least one row. The event must be fired by a gameobject, spell effect, or taxi path node.
+
+The script owner is the object the event happened to, or the invoker if there was no object. The owner can be a player, creature, or gameobject. Actions requiring a specific owner or SmartAI may not work with other owners.
+
+Event scripts finish after their rows run. Timed event actions (67, 73, 74, and 125) are not supported, and failed `CAST` actions are not retried; linked rows still run. Rows with different delays have separate phases, counters, and stored targets.
+
+For delayed rows, the objects are looked up again and conditions are checked when the delay expires. If the original object is gone, the script runs without an owner (`SELF` targets nobody); if the invoker is also gone, the row is skipped.
+
+### event_script_names
+
+This table binds an event ID to a registered C++ `EventScript`. Use `SmartEventTrigger` to run SmartAI rows for that event.
+
+| Field | Type | Attributes | Key | Null | Description |
+| ----- | ---- | ---------- | --- | ---- | ----------- |
+| Id | INT | UNSIGNED | PRI | NO | Event ID fired by a gameobject, a spell with `SPELL_EFFECT_SEND_EVENT`, or a taxi path node. For SmartAI, this is the `entryorguid` of the source type 3 rows. |
+| ScriptName | VARCHAR(64) | | | NO | Registered script name; use `SmartEventTrigger` for SmartAI. |
+
+For example, event 5759 uses the following binding:
+
+```sql
+INSERT INTO `event_script_names` (`Id`, `ScriptName`) VALUES
+(5759, 'SmartEventTrigger');
+```
+
+The legacy [event_scripts](scripts) table continues to work. If the same event has entries in both tables, both scripts run and the server logs an error. When converting an event, remove its old `event_scripts` rows to avoid running it twice.
+
+Script names are loaded at startup; restart the worldserver after changing this table. A `.reload` is not sufficient.
 
 ### id
 
@@ -224,6 +255,7 @@ This is the probability of the event to occur as a percentage from 0-100. So, if
 | SMART_EVENT_DISTANCE_GAMEOBJECT   | 76    | database guid                                         | database entry              | distance          | repeat interval (ms)            |                 |          | On gameobject guid OR any instance of gameobject entry is within   distance. |
 | SMART_EVENT_COUNTER_SET           | 77    | counterID                                             | value                       | cooldownMin       | cooldownMax                     |                 |          | If the value of specified counterID is equal to a specified value            |
 | SMART_EVENT_SUMMONED_UNIT_DIES    | 82    | CreatureId (0 all)                                    | CooldownMin                 | CooldownMax       |                                 |                 |          |                                                                              |
+| SMART_EVENT_SEND_EVENT_TRIGGER    | 87    | Delay (ms)                                            |                             |                   |                                 |                 |          | Event fired for source type 3; 0 executes immediately.                       |
 | SMART_EVENT_NEAR_PLAYERS          | 101   | minPlayers                                            | Range (yards)               | FirstCheck (ms)   | RepeatMin (ms)                  | RepeatMax (ms)  |          | Event will trigger if there are more or equal than minPlayers in range.      |
 | SMART_EVENT_NEAR_PLAYERS_NEGATION | 102   | maxPlayers                                            | Range (yards)               | FirstCheck (ms)   | RepeatMin (ms)                  | RepeatMax (ms)  |          | Event will trigger if there are less than maxPlayers in range.               |
 | SMART_EVENT_NEAR_UNIT             | 103   | Unit type to check (0: creature 1: gob)               | Entry (template)            | Count             | Range                           | Timer (ms)      |          | Will check for >= count of specified entry within range                      |

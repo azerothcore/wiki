@@ -64,6 +64,8 @@ La tabla `smart_scripts` tiene 31 atributos. Sirve para hacer scripts en lenguaj
 - EntryOrGuid < 0: `guid` de la creature / game object / etc.
 - **Depende de source_type.**
 
+Para el source type 3, usa el ID del evento, no el entry ni el GUID de un objeto.
+
 Al usar SAI específico de GUID, el extra_flag DONT_OVERRIDE_SAI_ENTRY nos permite no tener que duplicar las filas compartidas entre todas las creatures del mismo entry.
 
 Por ejemplo, puedes mantener todo el scripting relacionado con el movimiento en el script del GUID, mientras que el scripting de combate lo gestiona el script del ENTRY.
@@ -79,7 +81,36 @@ Tipo de objeto: creature, game object, spell. Ver la tabla de abajo para los val
 | SMART_SCRIPT_TYPE_CREATURE | 0 |
 | SMART_SCRIPT_TYPE_GAMEOBJECT | 1 |
 | SMART_SCRIPT_TYPE_AREATRIGGER | 2 |
+| SMART_SCRIPT_TYPE_EVENT | 3 |
 | SMART_SCRIPT_TYPE_TIMED_ACTIONLIST | 9 |
+
+Para el source type 3, vincula el ID del evento a `SmartEventTrigger` en [event_script_names](#event_script_names) y usa el event type 87 en al menos una fila. El evento debe ser activado por un gameobject, un efecto de hechizo o un nodo de ruta de taxi.
+
+El propietario del script es el objeto al que le ocurrió el evento, o el invocador si no había objeto. Puede ser un jugador, una creature o un gameobject. Las acciones que requieren un propietario específico o SmartAI pueden no funcionar con otros propietarios.
+
+Los scripts de eventos terminan después de ejecutar sus filas. Las acciones de eventos temporizados (67, 73, 74 y 125) no están permitidas, y las acciones `CAST` fallidas no se reintentan; las filas enlazadas se ejecutan igualmente. Las filas con diferentes retrasos tienen phases, contadores y objetivos almacenados independientes.
+
+Para las filas con retraso, los objetos se buscan de nuevo y las condiciones se comprueban al vencer el retraso. Si el objeto original ya no existe, el script se ejecuta sin propietario (`SELF` no selecciona a nadie); si el invocador tampoco existe, la fila se omite.
+
+### event_script_names
+
+Esta tabla vincula un ID de evento a un `EventScript` de C++ registrado. Usa `SmartEventTrigger` para ejecutar filas de SmartAI para ese evento.
+
+| Campo | Tipo | Atributos | Clave | Nulo | Descripción |
+| ----- | ---- | --------- | ----- | ---- | ----------- |
+| Id | INT | UNSIGNED | PRI | NO | ID del evento activado por un gameobject, un hechizo con `SPELL_EFFECT_SEND_EVENT` o un nodo de ruta de taxi. Para SmartAI, es el `entryorguid` de las filas con source type 3. |
+| ScriptName | VARCHAR(64) | | | NO | Nombre del script registrado; usa `SmartEventTrigger` para SmartAI. |
+
+Por ejemplo, el evento 5759 usa esta vinculación:
+
+```sql
+INSERT INTO `event_script_names` (`Id`, `ScriptName`) VALUES
+(5759, 'SmartEventTrigger');
+```
+
+La tabla anterior [event_scripts](scripts) sigue funcionando. Si el mismo evento tiene entradas en ambas tablas, se ejecutan ambos scripts y el servidor registra un error. Al convertir un evento, elimina sus filas antiguas de `event_scripts` para evitar ejecutarlo dos veces.
+
+Los nombres de scripts se cargan al iniciar; reinicia el worldserver después de cambiar esta tabla. Un `.reload` no es suficiente.
 
 ### id
 
@@ -224,6 +255,7 @@ Esta es la probabilidad de que ocurra el evento como porcentaje de 0 a 100. Así
 | SMART_EVENT_DISTANCE_GAMEOBJECT | 76 | database guid | database entry | distance | repeat interval (ms) | | | Cuando el guid de un gameobject O cualquier instancia del entry de gameobject está dentro de la distancia. |
 | SMART_EVENT_COUNTER_SET | 77 | counterID | value | cooldownMin | cooldownMax | | | Si el valor del counterID especificado es igual a un valor especificado |
 | SMART_EVENT_SUMMONED_UNIT_DIES | 82 | CreatureId (0 all) | CooldownMin | CooldownMax | | | | |
+| SMART_EVENT_SEND_EVENT_TRIGGER | 87 | Retraso (ms) | | | | | | Evento activado para el source type 3; 0 se ejecuta inmediatamente. |
 | SMART_EVENT_NEAR_PLAYERS | 101 | minPlayers | Range (yards) | FirstCheck (ms) | RepeatMin (ms) | RepeatMax (ms) | | El evento se disparará si hay más o igual que minPlayers en el rango. |
 | SMART_EVENT_NEAR_PLAYERS_NEGATION | 102 | maxPlayers | Range (yards) | FirstCheck (ms) | RepeatMin (ms) | RepeatMax (ms) | | El evento se disparará si hay menos de maxPlayers en el rango. |
 | SMART_EVENT_NEAR_UNIT | 103 | Unit type to check (0: creature 1: gob) | Entry (template) | Count | Range | Timer (ms) | | Comprobará si hay >= count del entry especificado dentro del rango |
